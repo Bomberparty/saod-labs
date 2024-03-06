@@ -17,6 +17,8 @@ struct sdlist {
     int count;
 };
 
+struct sdlist* new_sdlist(int len);
+
 int sdlist_is_empty(struct sdlist* pt);
 
 int sdlist_is_empty(struct sdlist* pt);
