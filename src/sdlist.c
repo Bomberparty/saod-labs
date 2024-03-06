@@ -4,10 +4,10 @@ struct sdlist* new_sdlist(int len)
 {
     struct sdlist* pt = (struct sdlist*)malloc(sizeof(struct sdlist));
     pt->items = (struct sdlist_node*)malloc(sizeof(struct sdlist_node) * len);
-    for (int i = 0; i < pt->len; i++)
-        pt->items[i]->is_free = 1;
-    pt->items[0]->next_cell = 1;
     pt->len = len;
+    for (int i = 0; i < pt->len; i++)
+        pt->items[i].is_free = 1;
+    pt->items[0].next_cell = 1;
     pt->count = 0;
     return pt;
 }
@@ -15,7 +15,7 @@ struct sdlist* new_sdlist(int len)
 int sdlist_is_empty(struct sdlist* pt)
 {
     for (int i = 0; i < pt->len; i++) {
-        if (pt->items[i]->is_free == 0) {
+        if (pt->items[i].is_free == 0) {
             return 0;
         }
     }
@@ -25,7 +25,7 @@ int sdlist_is_empty(struct sdlist* pt)
 int sdlist_is_full(struct sdlist* pt)
 {
     for (int i = 0; i < pt->len; i++) {
-        if (pt->items[i]->is_free == 1) {
+        if (pt->items[i].is_free == 1) {
             return 0;
         }
     }
@@ -35,32 +35,34 @@ int sdlist_is_full(struct sdlist* pt)
 void sdlist_insert(struct sdlist* pt, int data)
 {
     int ffree = 0, i = 0, sfree = 0;
-    while (pt->items[i]->is_free == 0) {
+    while (pt->items[i].is_free == 0) {
         ffree++;
         i++;
     }
-    pt->items[ffree]->data = data;
-    pt->items[ffree]->is_free = 0;
+    pt->items[ffree].data = data;
+    pt->items[ffree].is_free = 0;
     i = 0;
-    while (pt->items[i]->is_free == 0) {
+    while (pt->items[i].is_free == 0) {
         sfree++;
         i++;
     }
-    pt->items[ffree]->next_cell = sfree;
+    pt->items[ffree].next_cell = sfree;
     pt->count++;
 }
 
 int sdlist_remove(struct sdlist* pt, int index)
 {
-    int rdata = pt->items[index]->data;
-    pt->items[index]->is_free = 1;
+    int rdata = pt->items[index].data;
+    pt->items[index].is_free = 1;
+    return rdata;
 }
 
 int sdlist_find(struct sdlist* pt, int query)
 {
     for (int i = 0; i < pt->len; i++) {
-        if (pt->items[i]->data == query)
-            return i;
+        if (pt->items[i].is_free == 0)
+            if (pt->items[i].data == query)
+                return i;
     }
     return -1;
 }

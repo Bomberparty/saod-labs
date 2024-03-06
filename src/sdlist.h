@@ -12,7 +12,7 @@ struct sdlist_node {
 };
 
 struct sdlist {
-    struct sdlist_node** items;
+    struct sdlist_node* items;
     int len;
     int count;
 };
