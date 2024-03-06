@@ -1,4 +1,4 @@
-#include "dqueue_dialog.h"
+#include "slist_dialog.h"
 
 #ifdef DSTACK_DIALOG_H
 #define dialog_mainloop dstack_dialog_mainloop()
@@ -8,6 +8,9 @@
 #endif
 #ifdef DQUEUE_DIALOG_H
 #define dialog_mainloop dqueue_dialog_mainloop()
+#endif
+#ifdef SLIST_DIALOG_H
+#define dialog_mainloop slist_dialog_mainloop()
 #endif
 
 int main()
