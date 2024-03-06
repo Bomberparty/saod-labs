@@ -34,7 +34,7 @@ int sdlist_is_full(struct sdlist* pt)
 
 void sdlist_insert(struct sdlist* pt, int data)
 {
-    int ffree = 0, i = 0, sfree;
+    int ffree = 0, i = 0, sfree = 0;
     while (pt->items[i]->is_free == 0) {
         ffree++;
         i++;
