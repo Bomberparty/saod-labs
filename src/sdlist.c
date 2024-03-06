@@ -1,0 +1,66 @@
+#include "sdlist.h"
+
+struct sdlist* new_sdlist(int len)
+{
+    struct sdlist* pt = (struct sdlist*)malloc(sizeof(struct sdlist));
+    pt->items = (struct sdlist_node*)malloc(sizeof(struct sdlist_node) * len);
+    for (int i = 0; i < pt->len; i++)
+        pt->items[i]->is_free = 1;
+    pt->items[0]->next_cell = 1;
+    pt->len = len;
+    pt->count = 0;
+    return pt;
+}
+
+int sdlist_is_empty(struct sdlist* pt)
+{
+    for (int i = 0; i < pt->len; i++) {
+        if (pt->items[i]->is_free == 0) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int sdlist_is_full(struct sdlist* pt)
+{
+    for (int i = 0; i < pt->len; i++) {
+        if (pt->items[i]->is_free == 1) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void sdlist_insert(struct sdlist* pt, int data)
+{
+    int ffree = 0, i = 0, sfree;
+    while (pt->items[i]->is_free == 0) {
+        ffree++;
+        i++;
+    }
+    pt->items[ffree]->data = data;
+    pt->items[ffree]->is_free = 0;
+    i = 0;
+    while (pt->items[i]->is_free == 0) {
+        sfree++;
+        i++;
+    }
+    pt->items[ffree]->next_cell = sfree;
+    pt->count++;
+}
+
+int sdlist_remove(struct sdlist* pt, int index)
+{
+    int rdata = pt->items[index]->data;
+    pt->items[index]->is_free = 1;
+}
+
+int sdlist_find(struct sdlist* pt, int query)
+{
+    for (int i = 0; i < pt->len; i++) {
+        if (pt->items[i]->data == query)
+            return i;
+    }
+    return -1;
+}
