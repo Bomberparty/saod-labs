@@ -1,4 +1,3 @@
-// #include "sdlist_dialog.h"
 #include "sdlist_dialog.h"
 
 #ifdef DSTACK_DIALOG_H
