@@ -108,16 +108,15 @@ void search_for_element(struct sdlist* li)
 void print_sdlist(struct sdlist* li)
 {
     printf("\033[2J\033[H");
-    int iter = 0;
     printf("Текущее состояние списка: ");
     if (sdlist_is_empty(li)) {
         puts("список пуcт!");
         read_key();
         return;
     }
-    while (li->items[iter].is_free == 0) {
-        printf("%d ", li->items[iter].data);
-        iter = li->items[iter].next_cell;
+    for (int i = 0; i < li->len; i++) {
+        if (li->items[i].is_free == 0)
+            printf("%d ", li->items[i].data);
     }
     puts("");
     read_key();
