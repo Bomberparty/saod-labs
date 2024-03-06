@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 // #include "dlist.c"
 #include "dlist.h"
+=======
+#include "sdlist_dialog.h"
+>>>>>>> d9b0e57 (Удалил ненужный комментарий в main)
 
 #ifdef DSTACK_DIALOG_H
 #define dialog_mainloop dstack_dialog_mainloop()
