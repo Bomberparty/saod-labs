@@ -2,6 +2,7 @@
     "files.associations": {
         "stdio.h": "c",
         "dstack_dialog.h": "c",
-        "squeue_dialog.h": "c"
+        "squeue_dialog.h": "c",
+        "sdlist.h": "c"
     }
 }
