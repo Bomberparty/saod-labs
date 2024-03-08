@@ -60,7 +60,7 @@ void add_element(struct sdlist* li)
     }
     printf("Какой элемент вы бы хотели добавить в список: ");
     scanf("%d", &el);
-    sdlist_insert(li, el);
+    sdlist_push(li, el);
     printf("Элемент %d добавлен в список!\n", el);
     read_key();
 }
@@ -114,9 +114,10 @@ void print_sdlist(struct sdlist* li)
         read_key();
         return;
     }
-    for (int i = 0; i < li->len; i++) {
-        if (li->items[i].is_free == 0)
-            printf("%d ", li->items[i].data);
+    int current = li->items[0].next_cell;
+    while (current != -1) {
+        printf("%d ", li->items[current].data);
+        current = li->items[current].next_cell;
     }
     puts("");
     read_key();
