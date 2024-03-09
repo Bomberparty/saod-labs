@@ -1,4 +1,5 @@
-#include "sdlist_dialog.h"
+// #include "dlist.c"
+#include "dlist.h"
 
 #ifdef DSTACK_DIALOG_H
 #define dialog_mainloop dstack_dialog_mainloop()
@@ -18,6 +19,25 @@
 
 int main()
 {
-    dialog_mainloop;
+    // dialog_mainloop;
+    struct dlist* pt = new_dlist();
+    printf("%d\n", dlist_is_empty(pt));
+    struct dlist_node* data = (struct dlist_node*)malloc(sizeof(struct dlist_node));
+    data->data = 228;
+    data->next = NULL;
+    dlist_push(pt, data);
+    struct dlist_node* data2 = (struct dlist_node*)malloc(sizeof(struct dlist_node));
+    data2->data = 2128;
+    data2->next = NULL;
+    dlist_push(pt, data2);
+    struct dlist_node* data3 = (struct dlist_node*)malloc(sizeof(struct dlist_node));
+    data3->data = 1337;
+    data3->next = NULL;
+    dlist_push(pt, data3);
+    struct dlist_node* current = pt->first;
+    while (current != pt->last->next) {
+        printf(" %d ", current->data);
+        current = current->next;
+    }
     return 0;
 }
