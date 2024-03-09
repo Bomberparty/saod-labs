@@ -23,3 +23,24 @@ void dlist_push(struct dlist* pt, struct dlist_node* data)
     pt->last->next = data;
     pt->last = data;
 }
+
+int dlist_remove(struct dlist* pt, int index)
+{
+    struct dlist_node* current = pt->first;
+    int rdata;
+    if (index == 0) {
+        pt->first = current->next;
+        free(current);
+        return rdata;
+    }
+    for (int i = 0; i < index - 1; i++) {
+        current = current->next;
+    }
+    struct dlist_node* cur_next = current->next;
+    rdata = cur_next->data;
+    if (cur_next == pt->last)
+        pt->last = current;
+    current->next = cur_next->next;
+    free(cur_next);
+    return rdata;
+}
