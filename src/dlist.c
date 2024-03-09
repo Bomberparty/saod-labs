@@ -44,3 +44,14 @@ int dlist_remove(struct dlist* pt, int index)
     free(cur_next);
     return rdata;
 }
+
+int dlist_find(struct dlist* pt, int query)
+{
+    struct dlist_node* current = pt->first;
+    int index = 0;
+    while (current->data != query) {
+        current = current->next;
+        index++;
+    }
+    return index;
+}

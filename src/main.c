@@ -23,7 +23,7 @@ int main()
     struct dlist* pt = new_dlist();
     /* Тест функции dlist_is_empty */
     printf("%d\n", dlist_is_empty(pt));
-    /* Тест функции sdlist_push */
+    /* Тест функции dlist_push */
     struct dlist_node* data = (struct dlist_node*)malloc(sizeof(struct dlist_node));
     data->data = 228;
     data->next = NULL;
@@ -41,6 +41,7 @@ int main()
         printf(" %d ", current->data);
         current = current->next;
     }
+    puts("");
     /* Тест функции dlist_remove*/
     dlist_remove(pt, 1);
     current = pt->first;
@@ -48,5 +49,8 @@ int main()
         printf(" %d ", current->data);
         current = current->next;
     }
+    puts("");
+    /* Тест функции dlist_find */
+    printf("%d\n", dlist_find(pt, 228));
     return 0;
 }
