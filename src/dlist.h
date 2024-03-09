@@ -13,6 +13,7 @@ struct dlist_node {
 struct dlist {
     struct dlist_node* first;
     struct dlist_node* last;
+    int count;
 };
 
 struct dlist* new_dlist();

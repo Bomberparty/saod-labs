@@ -5,6 +5,7 @@ struct dlist* new_dlist()
     struct dlist* pt = (struct dlist*)malloc(sizeof(struct dlist));
     pt->first = NULL;
     pt->last = NULL;
+    pt->count = 0;
     return pt;
 }
 
@@ -18,10 +19,12 @@ void dlist_push(struct dlist* pt, struct dlist_node* data)
     if (dlist_is_empty(pt)) {
         pt->first = data;
         pt->last = data;
+        pt->count++;
         return;
     }
     pt->last->next = data;
     pt->last = data;
+    pt->count++;
 }
 
 int dlist_remove(struct dlist* pt, int index)
@@ -31,17 +34,18 @@ int dlist_remove(struct dlist* pt, int index)
     if (index == 0) {
         pt->first = current->next;
         free(current);
+        pt->count--;
         return rdata;
     }
-    for (int i = 0; i < index - 1; i++) {
+    for (int i = 0; i < index - 1; i++)
         current = current->next;
-    }
     struct dlist_node* cur_next = current->next;
     rdata = cur_next->data;
     if (cur_next == pt->last)
         pt->last = current;
     current->next = cur_next->next;
     free(cur_next);
+    pt->count--;
     return rdata;
 }
 
