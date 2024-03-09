@@ -27,6 +27,21 @@ void dlist_push(struct dlist* pt, struct dlist_node* data)
     pt->count++;
 }
 
+void dlist_insert(struct dlist* pt, struct dlist_node* data, int index)
+{
+    struct dlist_node* current = pt->first;
+    if (index == 0) {
+        pt->first = data;
+        data->next = current;
+        return;
+    }
+    for (int i = 0; i < index - 1; i++)
+        current = current->next;
+    struct dlist_node* cur_next = current->next;
+    current->next = data;
+    data->next = cur_next;
+}
+
 int dlist_remove(struct dlist* pt, int index)
 {
     struct dlist_node* current = pt->first;

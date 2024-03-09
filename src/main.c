@@ -52,5 +52,16 @@ int main()
     puts("");
     /* Тест функции dlist_find */
     printf("%d\n", dlist_find(pt, 228));
+    /* Тест функции dlist_insert*/
+    struct dlist_node* data4 = (struct dlist_node*)malloc(sizeof(struct dlist_node));
+    data4->data = 1337;
+    data4->next = NULL;
+    dlist_insert(pt, data4, 1);
+    current = pt->first;
+    while (current != pt->last->next) {
+        printf(" %d ", current->data);
+        current = current->next;
+    }
+    puts("");
     return 0;
 }
