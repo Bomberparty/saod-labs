@@ -42,15 +42,14 @@ void dlist_insert(struct dlist* pt, struct dlist_node* data, int index)
     data->next = cur_next;
 }
 
-int dlist_remove(struct dlist* pt, int index)
+struct dlist_node* dlist_remove(struct dlist* pt, int index)
 {
     struct dlist_node* current = pt->first;
     int rdata;
     if (index == 0) {
         pt->first = current->next;
-        free(current);
         pt->count--;
-        return rdata;
+        return current;
     }
     for (int i = 0; i < index - 1; i++)
         current = current->next;
@@ -59,9 +58,8 @@ int dlist_remove(struct dlist* pt, int index)
     if (cur_next == pt->last)
         pt->last = current;
     current->next = cur_next->next;
-    free(cur_next);
     pt->count--;
-    return rdata;
+    return cur_next;
 }
 
 int dlist_find(struct dlist* pt, int query)

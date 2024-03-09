@@ -23,7 +23,7 @@ void dlist_push(struct dlist* pt, struct dlist_node* data);
 
 void dlist_insert(struct dlist* pt, struct dlist_node* data, int index);
 
-int dlist_remove(struct dlist* pt, int index);
+struct dlist_node* dlist_remove(struct dlist* pt, int index);
 
 int dlist_find(struct dlist* pt, int query);
 #endif
