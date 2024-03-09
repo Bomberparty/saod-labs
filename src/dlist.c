@@ -20,7 +20,6 @@ void dlist_push(struct dlist* pt, struct dlist_node* data)
         pt->last = data;
         return;
     }
-    struct dlist_node* cur_last = pt->last;
-    cur_last->next = data;
+    pt->last->next = data;
     pt->last = data;
 }
