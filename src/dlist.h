@@ -2,7 +2,6 @@
 #define DLIST_H
 
 #include <stddef.h>
-#include <stdio.h>
 #include <stdlib.h>
 
 struct dlist_node {
