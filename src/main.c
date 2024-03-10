@@ -1,4 +1,6 @@
-#include "dlist_dialog.h"
+// #include "dlist_dialog.h"
+#include "ddlist.c"
+#include <stdio.h>
 
 #ifdef DSTACK_DIALOG_H
 #define dialog_mainloop dstack_dialog_mainloop()
@@ -21,5 +23,9 @@
 
 int main()
 {
-    dialog_mainloop;
+    // dialog_mainloop;
+    /* Тест функции new_ddlist */
+    struct ddlist* pt = new_ddlist();
+    /* Тест функции ddlist_is_empty */
+    printf("%d\n", ddlist_is_empty(pt));
 }
