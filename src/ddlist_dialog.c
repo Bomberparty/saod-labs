@@ -1,0 +1,174 @@
+#include "ddlist_dialog.h"
+
+void ddlist_dialog_mainloop()
+{
+    int res;
+    printf("\033[2J\033[H");
+    struct ddlist* li = new_ddlist();
+    for (;;) {
+        printf("\033[2J\033[H");
+        dialog_options();
+        printf("Выберите предпочитаемую вами опцию: ");
+        scanf("%d", &res);
+        switch (res) {
+        case 1:
+            add_element(li);
+            break;
+        case 2:
+            remove_element(li);
+            break;
+        case 3:
+            search_for_element(li);
+            break;
+        case 4:
+            print_ddlist(li);
+            break;
+        case 5:
+            print_ddlist_reverse(li);
+            break;
+        default:
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
+    }
+}
+
+void dialog_options()
+{
+    puts("Выберите опцию:");
+    puts("\t1. Добавить элемент в список");
+    puts("\t2. Удалить элемент из списка");
+    puts("\t3. Найти элемент в списке");
+    puts("\t4. Вывести текущее состояние списка");
+    puts("\t5. Вывести текущее состояние списка в обратном порядке");
+}
+
+void read_key()
+{
+    puts("Нажмите любую клавишу, чтобы продолжить...");
+    getchar();
+    getchar();
+}
+
+void add_element(struct ddlist* li)
+{
+    int el, res, index;
+    printf("\033[2J\033[H");
+    printf("\t1. Добавить новый элемент в конец списка\n");
+    printf("\t2. Вставить элемент в список (для начала узнайте текущее состояние списка)\n");
+    printf("\t3. Вернуться в главное меню\n");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &res);
+    switch (res) {
+    case 1:
+        push_element(li);
+        break;
+    case 2:
+        insert_element(li);
+        break;
+    case 3:
+        return;
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
+}
+
+void remove_element(struct ddlist* li)
+{
+    int index, element;
+    printf("\033[2J\033[H");
+    if (ddlist_is_empty(li)) {
+        puts("Список пуст! Добавьте хотя бы один элемент, чтобы удалить его");
+        read_key();
+        return;
+    }
+    printf("Какой бы вы хотели удалить элемент: ");
+    scanf("%d", &element);
+    index = ddlist_find(li, element);
+    if (index == -1) {
+        puts("Ошибка: выбранный вами элемент не найден!");
+        read_key();
+        return;
+    }
+    free(ddlist_remove(li, index));
+}
+
+void search_for_element(struct ddlist* li)
+{
+    int query, res;
+    printf("\033[2J\033[H");
+    printf("Какой элемент вы бы хотели найти: ");
+    scanf("%d", &query);
+    res = ddlist_find(li, query);
+    if (res == -1) {
+        puts("Запрашиваемый элемент не найден!");
+        read_key();
+        return;
+    } else {
+        printf("Элемент %d присутствует в списке!\n", query);
+        read_key();
+        return;
+    }
+}
+
+void print_ddlist(struct ddlist* li)
+{
+    printf("\033[2J\033[H");
+    struct ddlist_node* current = li->first;
+    printf("Текущее состояние списка: \n");
+    if (ddlist_is_empty(li)) {
+        puts("список пуcт!");
+        read_key();
+        return;
+    }
+    for (int i = 0; i < li->count; i++) {
+        printf(" %d | %d \n", i, current->data);
+        current = current->next;
+    }
+    puts("");
+    read_key();
+}
+
+void print_ddlist_reverse(struct ddlist* li)
+{
+    printf("\033[2J\033[H");
+    struct ddlist_node* current = li->first->prev;
+    printf("Текущее состояние списка в обратном порядке: \n");
+    if (ddlist_is_empty(li)) {
+        puts("список пуст!");
+        read_key();
+        return;
+    }
+    for (int i = li->count - 1; i >= 0; i--) {
+        printf(" %d | %d \n", i, current->data);
+        current = current->prev;
+    }
+    puts("");
+    read_key();
+}
+
+void push_element(struct ddlist* li)
+{
+    int data;
+    struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
+    printf("Введите элемент, который хотите добавить: ");
+    scanf("%d", &data);
+    el->data = data;
+    ddlist_push(li, el);
+}
+
+void insert_element(struct ddlist* li)
+{
+    int index, data;
+    struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
+    printf("Введите элемент, который хотите добавить: ");
+    scanf("%d", &data);
+    el->data = data;
+    printf("Введите индекс, на который хотите вставить элемент: ");
+    scanf("%d", &index);
+    ddlist_insert(li, el, index);
+}

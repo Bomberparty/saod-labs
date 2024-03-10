@@ -1,4 +1,4 @@
-#include "dlist_dialog.h"
+#include "ddlist_dialog.h"
 
 #ifdef DSTACK_DIALOG_H
 #define dialog_mainloop dstack_dialog_mainloop()
@@ -17,6 +17,9 @@
 #endif
 #ifdef DLIST_DIALOG_H
 #define dialog_mainloop dlist_dialog_mainloop()
+#endif
+#ifdef DDLIST_DIALOG_H
+#define dialog_mainloop ddlist_dialog_mainloop()
 #endif
 
 int main()
