@@ -12,7 +12,6 @@ struct ddlist_node {
 
 struct ddlist {
     struct ddlist_node* first;
-    struct ddlist_node* last;
     int count;
 };
 

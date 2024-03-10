@@ -4,7 +4,6 @@ struct ddlist* new_ddlist()
 {
     struct ddlist* pt = (struct ddlist*)malloc(sizeof(struct ddlist));
     pt->first = NULL;
-    pt->last = NULL;
     pt->count = 0;
     return pt;
 }
@@ -27,14 +26,15 @@ void ddlist_push(struct ddlist* pt, struct ddlist_node* data)
 {
     if (ddlist_is_empty(pt)) {
         pt->first = data;
-        pt->last = data;
+        data->prev = data;
+        data->next = data;
         pt->count++;
         return;
     }
-    struct ddlist_node* last = pt->last;
-    last->next = data;
-    data->prev = last;
-    pt->last = data;
+    struct ddlist_node* first = pt->first;
+    struct ddlist_node* fprev = first->prev;
+    fprev->next = data;
+    first->prev = data;
     pt->count++;
     return;
 }
@@ -42,28 +42,16 @@ void ddlist_push(struct ddlist* pt, struct ddlist_node* data)
 void ddlist_insert(struct ddlist* pt, struct ddlist_node* data, int index)
 {
     struct ddlist_node* current = pt->first;
-    if (index == 0) {
-        pt->first = data;
-        data->next = current;
-        data->prev = NULL;
-        pt->count++;
-        return;
+    if (index < 0) {
+        for (int i = 0; i > index; i--)
+            current = current->prev;
+    } else {
+        for (int i = 0; i < index; i++)
+            current = current->next;
     }
-    if (index == pt->count - 1) {
-        current = pt->last;
-        data->prev = current;
-        pt->last = data;
-        data->next == NULL;
-        pt->count++;
-        return;
-    }
-    for (int i = 0; i < index; i++)
-        current = current->next;
-    struct ddlist_node* cur_prev = current->prev;
+    struct ddlist_node* cprev = current->prev;
+    cprev->next = data;
     current->prev = data;
-    cur_prev->next = data;
-    data->prev = cur_prev;
-    data->next = current;
     pt->count++;
 }
 
