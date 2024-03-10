@@ -18,6 +18,8 @@ struct ddlist {
 
 struct ddlist* new_ddlist();
 
+struct ddlist_node* new_ddlist_node(int data);
+
 int ddlist_is_empty(struct ddlist* pt);
 
 void ddlist_push(struct ddlist* pt, struct ddlist_node* data);
