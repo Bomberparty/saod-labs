@@ -6,7 +6,7 @@
 
 struct dlist_node {
     int data;
-    struct dlsit_node* next;
+    struct dlist_node* next;
 };
 
 struct dlist {
