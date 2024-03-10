@@ -57,4 +57,7 @@ int main()
             current = current->next;
     }
     puts("");
+    /* Тест функции ddlist_find */
+    printf("%d\n", ddlist_find(pt, 1001));
+    printf("%d\n", ddlist_find(pt, 100));
 }

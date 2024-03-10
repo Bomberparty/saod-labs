@@ -79,3 +79,15 @@ struct ddlist_node* ddlist_remove(struct ddlist* pt, int index)
     pt->count--;
     return current;
 }
+
+int ddlist_find(struct ddlist* pt, int query)
+{
+    struct ddlist_node* current = pt->first;
+    for (int i = 0; i < pt->count; i++) {
+        if (current->data == query)
+            return i;
+        else
+            current = current->next;
+    }
+    return -1;
+}
