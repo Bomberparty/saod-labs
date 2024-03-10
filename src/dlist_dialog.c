@@ -24,6 +24,9 @@ void dlist_dialog_mainloop()
         case 4:
             print_dlist(li);
             break;
+        case 5:
+            print_dlist(bin_li);
+            break;
         default:
             puts("Выбрана неверная опция!");
             read_key();
@@ -39,6 +42,7 @@ void dialog_options()
     puts("\t2. Удалить элемент из списка");
     puts("\t3. Найти элемент в списке");
     puts("\t4. Вывести текущее состояние списка");
+    puts("\t5. Вывести текущее состояние вспомогательного списка");
 }
 
 void read_key()
@@ -105,7 +109,7 @@ void add_element(struct dlist* li, struct dlist* bin_li)
 
 void remove_element(struct dlist* li, struct dlist* bin_li)
 {
-    int opt_i, res, index;
+    int opt_i, res, index, element;
     struct dlist_node* el;
     printf("\033[2J\033[H");
     if (dlist_is_empty(li)) {
@@ -121,20 +125,22 @@ void remove_element(struct dlist* li, struct dlist* bin_li)
     scanf("%d", &res);
     switch (res) {
     case 1:
-        printf("Введите индекс элемента, который вы ходите удалить: ");
-        scanf("%d", &index);
-        if (index > (li->count) - 1) {
-            puts("Ошибка: вы выбрали индекс элемента, которого еще нет!");
+        printf("Какой бы вы хотели удалить элемент: ");
+        scanf("%d", &element);
+        index = dlist_find(li, element);
+        if (index == -1) {
+            puts("Ошибка: выбранный вами элемент не найден!");
             read_key();
             return;
         }
         free(dlist_remove(li, index));
         break;
     case 2:
-        printf("Введите индекс элемента, который вы ходите удалить: ");
-        scanf("%d", &index);
-        if (index > (li->count) - 1) {
-            puts("Ошибка: вы выбрали индекс элемента, которого еще нет!");
+        printf("Какой бы вы хотели удалить элемент: ");
+        scanf("%d", &element);
+        index = dlist_find(li, element);
+        if (index == -1) {
+            puts("Ошибка: выбранный вами элемент не найден!");
             read_key();
             return;
         }
