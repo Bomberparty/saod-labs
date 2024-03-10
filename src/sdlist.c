@@ -61,6 +61,7 @@ int sdlist_find(struct sdlist* pt, int query)
     while (current != -1) {
         if (pt->items[current].data == query)
             return current;
+        current = pt->items[current].next_cell;
     }
     return -1;
 }
