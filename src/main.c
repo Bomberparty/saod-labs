@@ -48,4 +48,13 @@ int main()
             current = current->next;
     }
     puts("");
+    /* Тест функции ddlist_remove */
+    free(ddlist_remove(pt, 1));
+    current = pt->first;
+    for (int i = 0; i < pt->count; i++) {
+        printf("%d ", current->data);
+        if (current != pt->last)
+            current = current->next;
+    }
+    puts("");
 }

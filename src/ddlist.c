@@ -66,3 +66,16 @@ void ddlist_insert(struct ddlist* pt, struct ddlist_node* data, int index)
     data->next = current;
     pt->count++;
 }
+
+struct ddlist_node* ddlist_remove(struct ddlist* pt, int index)
+{
+    struct ddlist_node* current = pt->first;
+    for (int i = 0; i < index; i++)
+        current = current->next;
+    struct ddlist_node* cur_prev = current->prev;
+    struct ddlist_node* cur_next = current->next;
+    cur_prev->next = cur_next;
+    cur_next->prev = cur_prev;
+    pt->count--;
+    return current;
+}
