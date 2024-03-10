@@ -31,8 +31,38 @@ void ddlist_push(struct ddlist* pt, struct ddlist_node* data)
         pt->count++;
         return;
     }
-    pt->last->next = data;
+    struct ddlist_node* last = pt->last;
+    last->next = data;
+    data->prev = last;
     pt->last = data;
     pt->count++;
     return;
+}
+
+void ddlist_insert(struct ddlist* pt, struct ddlist_node* data, int index)
+{
+    struct ddlist_node* current = pt->first;
+    if (index == 0) {
+        pt->first = data;
+        data->next = current;
+        data->prev = NULL;
+        pt->count++;
+        return;
+    }
+    if (index == pt->count - 1) {
+        current = pt->last;
+        data->prev = current;
+        pt->last = data;
+        data->next == NULL;
+        pt->count++;
+        return;
+    }
+    for (int i = 0; i < index; i++)
+        current = current->next;
+    struct ddlist_node* cur_prev = current->prev;
+    current->prev = data;
+    cur_prev->next = data;
+    data->prev = cur_prev;
+    data->next = current;
+    pt->count++;
 }

@@ -27,7 +27,25 @@ int main()
     /* Тест функции new_ddlist */
     struct ddlist* pt = new_ddlist();
     /* Тест фнукции ddlist_push */
-    ddlist_push(pt, new_ddlist_node(233, NULL, NULL));
+    ddlist_push(pt, new_ddlist_node(100, NULL, NULL));
+    ddlist_push(pt, new_ddlist_node(101, NULL, NULL));
+    ddlist_push(pt, new_ddlist_node(102, NULL, NULL));
+    struct ddlist_node* current = pt->first;
+    for (int i = 0; i < pt->count; i++) {
+        printf("%d ", current->data);
+        if (current != pt->last)
+            current = current->next;
+    }
+    puts("");
     /* Тест функции ddlist_is_empty */
     printf("%d\n", ddlist_is_empty(pt));
+    /* Тест функции ddlist_insert */
+    ddlist_insert(pt, new_ddlist_node(1001, NULL, NULL), 1);
+    current = pt->first;
+    for (int i = 0; i < pt->count; i++) {
+        printf("%d ", current->data);
+        if (current != pt->last)
+            current = current->next;
+    }
+    puts("");
 }
