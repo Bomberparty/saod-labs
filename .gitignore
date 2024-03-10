@@ -64,5 +64,6 @@ compile_commands.json
 CTestTestfile.cmake
 _deps
 
-# Builddir
+# Other build files/directories
 build
+saod-labs
