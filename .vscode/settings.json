@@ -3,6 +3,9 @@
         "stdio.h": "c",
         "dstack_dialog.h": "c",
         "squeue_dialog.h": "c",
-        "sdlist.h": "c"
+        "sdlist.h": "c",
+        "stddef.h": "c",
+        "sdlist_dialog.h": "c",
+        "dlist_dialog.h": "c"
     }
 }
