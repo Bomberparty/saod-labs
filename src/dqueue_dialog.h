@@ -10,9 +10,9 @@ void dqueue_dialog_mainloop();
 
 int my_rand(int min, int max);
 
-void add_n_random_els(struct dqueue* qu, int n);
+void dqueue_dialog_add_n_random_els(struct dqueue* qu, int n);
 
-void del_n_random_els(struct dqueue* qu, int n);
+void dqueue_dialog_del_n_random_els(struct dqueue* qu, int n);
 
-void print_queue(struct dqueue* qu);
+void dqueue_dialog_print_queue(struct dqueue* qu);
 #endif

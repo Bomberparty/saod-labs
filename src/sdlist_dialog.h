@@ -1,20 +1,19 @@
 #ifndef SDLIST_DIALOG_H
 #define SDLIST_DIALOG_H
 
+#include "readkey.h"
 #include "sdlist.h"
 #include <stdio.h>
 
 void sdlist_dialog_mainloop();
 
-void dialog_options();
+void dlist_dialog_options();
 
-void read_key();
+void sdlist_dialog_add_element(struct sdlist* li);
 
-void add_element(struct sdlist* li);
+void sdlist_dialog_remove_element(struct sdlist* li);
 
-void remove_element(struct sdlist* li);
-
-void search_for_element(struct sdlist* li);
+void sdlist_dialog_search_for_element(struct sdlist* li);
 
 void print_sdlist(struct sdlist* li);
 #endif

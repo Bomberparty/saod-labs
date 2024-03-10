@@ -2,25 +2,24 @@
 #define DDLIST_DIALOG_H
 
 #include "ddlist.h"
+#include "readkey.h"
 #include <stdio.h>
 
 void ddlist_dialog_mainloop();
 
-void dialog_options();
+void ddlist_dialog_options();
 
-void read_key();
+void ddlist_dialog_add_element(struct ddlist* li);
 
-void add_element(struct ddlist* li);
+void ddlist_dialog_remove_element(struct ddlist* li);
 
-void remove_element(struct ddlist* li);
-
-void search_for_element(struct ddlist* li);
+void ddlist_dialog_search_for_element(struct ddlist* li);
 
 void print_ddlist(struct ddlist* li);
 
 void print_ddlist_reverse(struct ddlist* li);
 
-void push_element(struct ddlist* li);
+void ddlist_dialog_push_element(struct ddlist* li);
 
-void insert_element(struct ddlist* li);
+void ddlist_dialog_insert_element(struct ddlist* li);
 #endif

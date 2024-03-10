@@ -8,18 +8,18 @@ void dlist_dialog_mainloop()
     struct dlist* bin_li = new_dlist();
     for (;;) {
         printf("\033[2J\033[H");
-        dialog_options();
+        dlist_dialog_options();
         printf("Выберите предпочитаемую вами опцию: ");
         scanf("%d", &res);
         switch (res) {
         case 1:
-            add_element(li, bin_li);
+            dlist_dialog_add_element(li, bin_li);
             break;
         case 2:
-            remove_element(li, bin_li);
+            dlist_dialog_remove_element(li, bin_li);
             break;
         case 3:
-            search_for_element(li);
+            dlist_dialog_search_for_element(li);
             break;
         case 4:
             print_dlist(li);
@@ -35,7 +35,7 @@ void dlist_dialog_mainloop()
     }
 }
 
-void dialog_options()
+void dlist_dialog_options()
 {
     puts("Выберите опцию:");
     puts("\t1. Добавить элемент в список");
@@ -45,14 +45,7 @@ void dialog_options()
     puts("\t5. Вывести текущее состояние вспомогательного списка");
 }
 
-void read_key()
-{
-    puts("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
-}
-
-void add_element(struct dlist* li, struct dlist* bin_li)
+void dlist_dialog_add_element(struct dlist* li, struct dlist* bin_li)
 {
     int el, res, index, opt_i;
     printf("\033[2J\033[H");
@@ -69,16 +62,16 @@ void add_element(struct dlist* li, struct dlist* bin_li)
     if (!dlist_is_empty(bin_li)) {
         switch (res) {
         case 1:
-            push_element_to(li, bin_li);
+            dlist_dialog_push_element_to(li, bin_li);
             break;
         case 2:
-            insert_element_to(li, bin_li);
+            dlist_dialog_insert_element_to(li, bin_li);
             break;
         case 3:
-            push_element(li);
+            dlist_dialog_push_element(li);
             break;
         case 4:
-            insert_element(li);
+            dlist_dialog_insert_element(li);
             break;
         case 5:
             return;
@@ -91,10 +84,10 @@ void add_element(struct dlist* li, struct dlist* bin_li)
     } else {
         switch (res) {
         case 1:
-            push_element(li);
+            dlist_dialog_push_element(li);
             break;
         case 2:
-            insert_element(li);
+            dlist_dialog_insert_element(li);
             break;
         case 3:
             return;
@@ -107,7 +100,7 @@ void add_element(struct dlist* li, struct dlist* bin_li)
     }
 }
 
-void remove_element(struct dlist* li, struct dlist* bin_li)
+void dlist_dialog_remove_element(struct dlist* li, struct dlist* bin_li)
 {
     int opt_i, res, index, element;
     struct dlist_node* el;
@@ -157,7 +150,7 @@ void remove_element(struct dlist* li, struct dlist* bin_li)
     }
 }
 
-void search_for_element(struct dlist* li)
+void dlist_dialog_search_for_element(struct dlist* li)
 {
     int query, res;
     printf("\033[2J\033[H");
@@ -194,14 +187,14 @@ void print_dlist(struct dlist* li)
     read_key();
 }
 
-void push_element_to(struct dlist* li, struct dlist* bin_li)
+void dlist_dialog_push_element_to(struct dlist* li, struct dlist* bin_li)
 {
     struct dlist_node* bin_last = dlist_remove(bin_li, (bin_li->count - 1));
     bin_last->next = NULL;
     dlist_push(li, bin_last);
 }
 
-void insert_element_to(struct dlist* li, struct dlist* bin_li)
+void dlist_dialog_insert_element_to(struct dlist* li, struct dlist* bin_li)
 {
     int index;
     struct dlist_node* bin_last = dlist_remove(bin_li, (bin_li->count - 1));
@@ -211,7 +204,7 @@ void insert_element_to(struct dlist* li, struct dlist* bin_li)
     dlist_insert(li, bin_last, index);
 }
 
-void push_element(struct dlist* li)
+void dlist_dialog_push_element(struct dlist* li)
 {
     struct dlist_node* el = (struct dlist_node*)malloc(sizeof(struct dlist_node));
     el->next = NULL;
@@ -220,7 +213,7 @@ void push_element(struct dlist* li)
     dlist_push(li, el);
 }
 
-void insert_element(struct dlist* li)
+void dlist_dialog_insert_element(struct dlist* li)
 {
     int index;
     struct dlist_node* el = (struct dlist_node*)malloc(sizeof(struct dlist_node));

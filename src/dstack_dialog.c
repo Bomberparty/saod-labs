@@ -19,19 +19,19 @@ void dstack_dialog_mainloop()
         scanf("%d", &ans);
         switch (ans) {
         case 1:
-            check_empty(st);
+            dstack_dialog_check_empty(st);
             break;
 
         case 2:
-            switch_add_el(st, bin_st);
+            dstack_dialog_switch_add_el(st, bin_st);
             break;
 
         case 3:
-            generate_n_els(st, 10, 1000);
+            dstack_dialog_generate_n_els(st, 10, 1000);
             break;
 
         case 4:
-            switch_del_el(st, bin_st);
+            dstack_dialog_switch_del_el(st, bin_st);
             break;
         case 5:
             print_dstack(st);
@@ -45,16 +45,14 @@ void dstack_dialog_mainloop()
         default:
             printf("\033[2J\033[H");
             puts("Выбрана неверная опция!");
-            printf("Нажмите любую клавишу чтобы прододжить...");
-            end = getchar();
-            end = getchar();
+            read_key();
             break;
         }
         printf("\033[2J\033[H");
     }
 }
 
-void check_empty(struct stack* st)
+void dstack_dialog_check_empty(struct stack* st)
 {
     char end = 0;
     for (;;) {
@@ -63,16 +61,14 @@ void check_empty(struct stack* st)
             puts("Стек пуст!");
         else
             puts("В стеке есть элементы!");
-        printf("Нажмите любую клавишу, чтобы продолжить...");
-        end = getchar();
-        end = getchar();
+        read_key();
         if (end) {
             return;
         }
     }
 }
 
-void switch_add_el(struct stack* st, struct stack* bin_st)
+void dstack_dialog_switch_add_el(struct stack* st, struct stack* bin_st)
 {
     int ans;
     int temp;
@@ -113,7 +109,7 @@ void switch_add_el(struct stack* st, struct stack* bin_st)
     return;
 }
 
-void generate_n_els(struct stack* st, int min, int max)
+void dstack_dialog_generate_n_els(struct stack* st, int min, int max)
 {
     srand(time(0));
     int ans;
@@ -128,7 +124,7 @@ void generate_n_els(struct stack* st, int min, int max)
     }
 }
 
-void switch_del_el(struct stack* st, struct stack* bin_st)
+void dstack_dialog_switch_del_el(struct stack* st, struct stack* bin_st)
 {
     int ans;
     printf("\033[2J\033[H");
@@ -154,9 +150,7 @@ void switch_del_el(struct stack* st, struct stack* bin_st)
         }
     } else {
         puts("Стек пуст! Удалять нечего!");
-        printf("Нажмите любую клавишу, чтобы продолжить...");
-        getchar();
-        getchar();
+        read_key();
         return;
     }
 }
@@ -169,9 +163,7 @@ void print_dstack(struct stack* pt)
     if (dstack_is_empty(pt)) {
         puts("Стек пуст! Печатать нечего!");
         printf("Количество элементов в стеке: %ld\n", len);
-        printf("Нажмите любую клавишу, чтобы продолжить...");
-        getchar();
-        getchar();
+        read_key();
         return;
     }
     printf("Стек: ");
@@ -181,7 +173,5 @@ void print_dstack(struct stack* pt)
         p = p->prev;
     }
     printf("\nКоличество элементов в стеке: %ld\n", len);
-    printf("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
+    read_key();
 }

@@ -7,18 +7,18 @@ void ddlist_dialog_mainloop()
     struct ddlist* li = new_ddlist();
     for (;;) {
         printf("\033[2J\033[H");
-        dialog_options();
+        ddlist_dialog_options();
         printf("Выберите предпочитаемую вами опцию: ");
         scanf("%d", &res);
         switch (res) {
         case 1:
-            add_element(li);
+            ddlist_dialog_add_element(li);
             break;
         case 2:
-            remove_element(li);
+            ddlist_dialog_remove_element(li);
             break;
         case 3:
-            search_for_element(li);
+            ddlist_dialog_search_for_element(li);
             break;
         case 4:
             print_ddlist(li);
@@ -34,7 +34,7 @@ void ddlist_dialog_mainloop()
     }
 }
 
-void dialog_options()
+void ddlist_dialog_options()
 {
     puts("Выберите опцию:");
     puts("\t1. Добавить элемент в список");
@@ -44,14 +44,7 @@ void dialog_options()
     puts("\t5. Вывести текущее состояние списка в обратном порядке");
 }
 
-void read_key()
-{
-    puts("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
-}
-
-void add_element(struct ddlist* li)
+void ddlist_dialog_add_element(struct ddlist* li)
 {
     int el, res, index;
     printf("\033[2J\033[H");
@@ -62,10 +55,10 @@ void add_element(struct ddlist* li)
     scanf("%d", &res);
     switch (res) {
     case 1:
-        push_element(li);
+        ddlist_dialog_push_element(li);
         break;
     case 2:
-        insert_element(li);
+        ddlist_dialog_insert_element(li);
         break;
     case 3:
         return;
@@ -77,7 +70,7 @@ void add_element(struct ddlist* li)
     }
 }
 
-void remove_element(struct ddlist* li)
+void ddlist_dialog_remove_element(struct ddlist* li)
 {
     int index, element;
     printf("\033[2J\033[H");
@@ -97,7 +90,7 @@ void remove_element(struct ddlist* li)
     free(ddlist_remove(li, index));
 }
 
-void search_for_element(struct ddlist* li)
+void ddlist_dialog_search_for_element(struct ddlist* li)
 {
     int query, res;
     printf("\033[2J\033[H");
@@ -151,7 +144,7 @@ void print_ddlist_reverse(struct ddlist* li)
     read_key();
 }
 
-void push_element(struct ddlist* li)
+void ddlist_dialog_push_element(struct ddlist* li)
 {
     int data;
     struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
@@ -161,7 +154,7 @@ void push_element(struct ddlist* li)
     ddlist_push(li, el);
 }
 
-void insert_element(struct ddlist* li)
+void ddlist_dialog_insert_element(struct ddlist* li)
 {
     int index, data;
     struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);

@@ -1,13 +1,6 @@
 #include "slist_dialog.h"
 
-void read_key()
-{
-    puts("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
-}
-
-void print_options()
+void slist_dialog_print_options()
 {
     puts("\t1. Вывести текущее состояние списка");
     puts("\t2. Поиск элемента");
@@ -16,7 +9,7 @@ void print_options()
     printf("Выберите желаемую опцию: ");
 }
 
-void print_list(struct slist* li)
+void print_slist(struct slist* li)
 {
     int i;
     printf("\033[2J\033[H");
@@ -33,7 +26,7 @@ void print_list(struct slist* li)
     read_key();
 }
 
-void search_for_element(struct slist* li)
+void slist_dialog_search_for_element(struct slist* li)
 {
     int res, value;
     printf("\033[2J\033[H");
@@ -50,7 +43,7 @@ void search_for_element(struct slist* li)
     }
 }
 
-void add_element(struct slist* li)
+void slist_dialog_add_element(struct slist* li)
 {
     int elem;
     printf("\033[2J\033[H");
@@ -94,17 +87,17 @@ void slist_dialog_mainloop()
     for (;;) {
         printf("\033[2J\033[H");
         puts("Выберите опцию:");
-        print_options();
+        slist_dialog_print_options();
         scanf("%d", &res);
         switch (res) {
         case 1:
-            print_list(li);
+            print_slist(li);
             break;
         case 2:
-            search_for_element(li);
+            slist_dialog_search_for_element(li);
             break;
         case 3:
-            add_element(li);
+            slist_dialog_add_element(li);
             break;
         case 4:
             delete_element(li);

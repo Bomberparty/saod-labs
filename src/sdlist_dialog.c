@@ -9,18 +9,18 @@ void sdlist_dialog_mainloop()
     struct sdlist* li = new_sdlist(len);
     for (;;) {
         printf("\033[2J\033[H");
-        dialog_options();
+        sdlist_dialog_options();
         printf("Выберите предпочитаемую вами опцию: ");
         scanf("%d", &res);
         switch (res) {
         case 1:
-            add_element(li);
+            sdlist_dialog_add_element(li);
             break;
         case 2:
-            remove_element(li);
+            sdlist_dialog_remove_element(li);
             break;
         case 3:
-            search_for_element(li);
+            sdlist_dialog_search_for_element(li);
             break;
         case 4:
             print_sdlist(li);
@@ -33,7 +33,7 @@ void sdlist_dialog_mainloop()
     }
 }
 
-void dialog_options()
+void sdlist_dialog_options()
 {
     puts("Выберите опцию:");
     puts("\t1. Добавить элемент в список");
@@ -42,14 +42,7 @@ void dialog_options()
     puts("\t4. Вывести текущее состояние списка");
 }
 
-void read_key()
-{
-    puts("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
-}
-
-void add_element(struct sdlist* li)
+void sdlist_dialog_add_element(struct sdlist* li)
 {
     int el;
     printf("\033[2J\033[H");
@@ -65,7 +58,7 @@ void add_element(struct sdlist* li)
     read_key();
 }
 
-void remove_element(struct sdlist* li)
+void sdlist_dialog_remove_element(struct sdlist* li)
 {
     int val, res;
     printf("\033[2J\033[H");
@@ -87,7 +80,7 @@ void remove_element(struct sdlist* li)
     read_key();
 }
 
-void search_for_element(struct sdlist* li)
+void sdlist_dialog_search_for_element(struct sdlist* li)
 {
     int query, res;
     printf("\033[2J\033[H");

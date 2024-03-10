@@ -19,16 +19,16 @@ void squeue_dialog_mainloop()
         scanf("%d", &ans);
         switch (ans) {
         case 1:
-            check_empty(qu);
+            squeue_dialog_check_empty(qu);
             break;
         case 2:
-            check_filled(qu);
+            squeue_dialog_check_filled(qu);
             break;
         case 3:
-            add_element_to_the_end(qu);
+            squeue_dialog_add_element_to_the_end(qu);
             break;
         case 4:
-            delete_element_from_the_beginning(qu);
+            squeue_dialog_delete_element_from_the_beginning(qu);
             break;
         case 5:
             print_squeue(qu);
@@ -36,39 +36,33 @@ void squeue_dialog_mainloop()
         default:
             printf("\033[2J\033[H");
             puts("Выбрана неверная опция!");
-            printf("Нажмите любую клавишу, чтобы продолжить...");
-            getchar();
-            getchar();
+            read_key();
             break;
         }
     }
 }
 
-void check_empty(struct squeue* qu)
+void squeue_dialog_check_empty(struct squeue* qu)
 {
     printf("\033[2J\033[H");
     if (squeue_is_empty(qu))
         puts("Очередь пуста!");
     else
         puts("В очереди есть элементы!");
-    printf("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
+    read_key();
 }
 
-void check_filled(struct squeue* qu)
+void squeue_dialog_check_filled(struct squeue* qu)
 {
     printf("\033[2J\033[H");
     if (squeue_is_full(qu))
         puts("Очередь заполнена!");
     else
         puts("В очереди еще есть место!");
-    printf("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
+    read_key();
 }
 
-void add_element_to_the_end(struct squeue* qu)
+void squeue_dialog_add_element_to_the_end(struct squeue* qu)
 {
     int ans;
     printf("\033[2J\033[H");
@@ -84,22 +78,18 @@ void add_element_to_the_end(struct squeue* qu)
     squeue_push(qu, ans);
 }
 
-void delete_element_from_the_beginning(struct squeue* qu)
+void squeue_dialog_delete_element_from_the_beginning(struct squeue* qu)
 {
     int elem;
     printf("\033[2J\033[H");
     if (squeue_is_empty(qu)) {
         puts("Очередь пуста! Удалять нечего!");
-        printf("Нажмите любую клавишу, чтобы продолжить...");
-        getchar();
-        getchar();
+        read_key();
         return;
     }
     elem = squeue_pop(qu);
     printf("Элемент %d удален из очереди!\n", elem);
-    printf("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
+    read_key();
 }
 
 void print_squeue(struct squeue* qu)
@@ -107,9 +97,7 @@ void print_squeue(struct squeue* qu)
     printf("\033[2J\033[H");
     if (squeue_is_empty(qu)) {
         puts("Очередь пуста! Печатать нечего!");
-        printf("Нажмите любую клавишу, чтобы продолжить...");
-        getchar();
-        getchar();
+        read_key();
         return;
     }
     printf("Очередь: ");
@@ -120,7 +108,5 @@ void print_squeue(struct squeue* qu)
         printf("%d ", qu->items[idx++]);
     }
     printf("\nКоличество элементов в очереди: %d\n", qu->len);
-    printf("Нажмите любую клавишу, чтобы продолжить...");
-    getchar();
-    getchar();
+    read_key();
 }
