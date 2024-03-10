@@ -5,6 +5,7 @@
         "squeue_dialog.h": "c",
         "sdlist.h": "c",
         "stddef.h": "c",
-        "sdlist_dialog.h": "c"
+        "sdlist_dialog.h": "c",
+        "dlist_dialog.h": "c"
     }
 }
