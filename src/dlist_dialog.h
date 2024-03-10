@@ -18,9 +18,9 @@ void search_for_element(struct dlist* li);
 
 void print_dlist(struct dlist* li);
 
-void push_element_from(struct dlist* li, struct dlist* bin_li);
+void push_element_to(struct dlist* li, struct dlist* bin_li);
 
-void insert_element_from(struct dlist* li, struct dlist* bin_li);
+void insert_element_to(struct dlist* li, struct dlist* bin_li);
 
 void push_element(struct dlist* li);
 
