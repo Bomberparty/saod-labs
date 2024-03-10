@@ -7,7 +7,7 @@
 
 void sdlist_dialog_mainloop();
 
-void dlist_dialog_options();
+void sdlist_dialog_options();
 
 void sdlist_dialog_add_element(struct sdlist* li);
 
