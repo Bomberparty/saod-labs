@@ -26,6 +26,8 @@ int main()
     // dialog_mainloop;
     /* Тест функции new_ddlist */
     struct ddlist* pt = new_ddlist();
+    /* Тест фнукции ddlist_push */
+    ddlist_push(pt, new_ddlist_node(233, NULL, NULL));
     /* Тест функции ddlist_is_empty */
     printf("%d\n", ddlist_is_empty(pt));
 }

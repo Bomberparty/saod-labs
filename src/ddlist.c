@@ -22,3 +22,17 @@ int ddlist_is_empty(struct ddlist* pt)
 {
     return pt->count == 0;
 }
+
+void ddlist_push(struct ddlist* pt, struct ddlist_node* data)
+{
+    if (ddlist_is_empty(pt)) {
+        pt->first = data;
+        pt->last = data;
+        pt->count++;
+        return;
+    }
+    pt->last->next = data;
+    pt->last = data;
+    pt->count++;
+    return;
+}

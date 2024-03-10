@@ -5,7 +5,7 @@
 #include <stdlib.h>
 
 struct ddlist_node {
-    void* data;
+    int data;
     ddlist_node* prev;
     ddlist_node* next;
 };
