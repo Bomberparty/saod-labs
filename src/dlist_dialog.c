@@ -135,7 +135,7 @@ void dlist_dialog_remove_element(struct dlist* li, struct dlist* bin_li)
         if (index == -1) {
             puts("Ошибка: выбранный вами элемент не найден!");
             read_key();
-            return;
+            break;
         }
         el = dlist_remove(li, index);
         el->next = NULL;
