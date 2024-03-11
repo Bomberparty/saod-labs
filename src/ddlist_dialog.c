@@ -22,9 +22,11 @@ void ddlist_dialog_mainloop()
             break;
         case 4:
             print_ddlist(li);
+            read_key();
             break;
         case 5:
             print_ddlist_reverse(li);
+            read_key();
             break;
         default:
             puts("Выбрана неверная опция!");
@@ -49,7 +51,7 @@ void ddlist_dialog_add_element(struct ddlist* li)
     int el, res, index;
     printf("\033[2J\033[H");
     printf("\t1. Добавить новый элемент в конец списка\n");
-    printf("\t2. Вставить элемент в список (для начала узнайте текущее состояние списка)\n");
+    printf("\t2. Вставить элемент в список\n");
     printf("\t3. Вернуться в главное меню\n");
     printf("Выберите предпочитаемую вами опцию: ");
     scanf("%d", &res);
@@ -79,6 +81,7 @@ void ddlist_dialog_remove_element(struct ddlist* li)
         read_key();
         return;
     }
+    print_ddlist(li);
     printf("Какой бы вы хотели удалить элемент: ");
     scanf("%d", &element);
     index = ddlist_find(li, element);
@@ -123,7 +126,6 @@ void print_ddlist(struct ddlist* li)
         current = current->next;
     }
     puts("");
-    read_key();
 }
 
 void print_ddlist_reverse(struct ddlist* li)
@@ -141,12 +143,12 @@ void print_ddlist_reverse(struct ddlist* li)
         current = current->prev;
     }
     puts("");
-    read_key();
 }
 
 void ddlist_dialog_push_element(struct ddlist* li)
 {
     int data;
+    printf("\033[2J\033[H");
     struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
     printf("Введите элемент, который хотите добавить: ");
     scanf("%d", &data);
@@ -157,10 +159,12 @@ void ddlist_dialog_push_element(struct ddlist* li)
 void ddlist_dialog_insert_element(struct ddlist* li)
 {
     int target, data, opt;
+    printf("\033[2J\033[H");
     struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
     printf("Введите элемент, который хотите добавить: ");
     scanf("%d", &data);
     el->data = data;
+    print_ddlist(li);
     printf("Введите значение элемента, который будет отправной точкой: ");
     scanf("%d", &target);
     target = ddlist_find(li, target);
