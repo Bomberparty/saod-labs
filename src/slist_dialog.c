@@ -6,7 +6,6 @@ void slist_dialog_print_options()
     puts("\t2. Поиск элемента");
     puts("\t3. Добавление нового элемента");
     puts("\t4. Удаление элемента");
-    printf("Выберите желаемую опцию: ");
 }
 
 void print_slist(struct slist* li)
@@ -88,6 +87,7 @@ void slist_dialog_mainloop()
         printf("\033[2J\033[H");
         puts("Выберите опцию:");
         slist_dialog_print_options();
+        printf("Выберите желаемую опцию: ");
         scanf("%d", &res);
         switch (res) {
         case 1:

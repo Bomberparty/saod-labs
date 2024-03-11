@@ -3,8 +3,8 @@
 struct slist* new_slist(int size)
 {
     int i;
-    struct slist* pt;
-    pt->items = (int*)malloc(sizeof(int) * size);
+    struct slist* pt = (struct slist*)malloc(sizeof(struct slist));
+    pt->items = (int*)malloc(sizeof(int*) * size);
     pt->size = size;
     pt->len = 0;
     for (i = 0; i < size; i++)
