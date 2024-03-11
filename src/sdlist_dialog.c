@@ -24,6 +24,7 @@ void sdlist_dialog_mainloop()
             break;
         case 4:
             print_sdlist(li);
+            read_key();
             break;
         default:
             puts("Выбрана неверная опция!");
@@ -117,12 +118,12 @@ void print_sdlist(struct sdlist* li)
         current = li->items[current].next_cell;
     }
     puts("");
-    read_key();
 }
 
 void switch_dialog_insert(struct sdlist* li, int val)
 {
     int target, opt;
+    print_sdlist(li);
     printf("Какое число будем считать отправной точкой: ");
     scanf("%d", &target);
     target = sdlist_find(li, target);
