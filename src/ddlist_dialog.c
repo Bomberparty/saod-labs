@@ -156,12 +156,34 @@ void ddlist_dialog_push_element(struct ddlist* li)
 
 void ddlist_dialog_insert_element(struct ddlist* li)
 {
-    int index, data;
+    int target, data, opt;
     struct ddlist_node* el = new_ddlist_node(0, NULL, NULL);
     printf("Введите элемент, который хотите добавить: ");
     scanf("%d", &data);
     el->data = data;
-    printf("Введите индекс, на который хотите вставить элемент: ");
-    scanf("%d", &index);
-    ddlist_insert(li, el, index);
+    printf("Введите значение элемента, который будет отправной точкой: ");
+    scanf("%d", &target);
+    target = ddlist_find(li, target);
+    if (target == -1) {
+        puts("Ошибка: заданный элемент не найден!");
+        read_key();
+        return;
+    }
+    puts("Выберите опцию: ");
+    puts("\t1. Вставить элемент до заданного ");
+    puts("\t2. Вставить элемент после заданного ");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        ddlist_insert(li, el, target);
+        break;
+    case 2:
+        ddlist_insert(li, el, target + 1);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
 }
