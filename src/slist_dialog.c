@@ -1,6 +1,6 @@
 #include "slist_dialog.h"
 
-void slist_dialog_print_options()
+void slist_dialog_options()
 {
     puts("\t1. Вывести текущее состояние списка");
     puts("\t2. Поиск элемента");
@@ -10,97 +10,92 @@ void slist_dialog_print_options()
 
 void print_slist(struct slist* li)
 {
-    int i;
     printf("\033[2J\033[H");
     printf("Текущее состояние списка: ");
     if (slist_is_empty(li)) {
-        printf("cписок пуст\n");
-        read_key();
-        return;
+        printf("список пуст\n");
+    } else {
+        for (int i = 0; i < li->len; i++) {
+            printf("%d ", li->items[i]);
+        }
+        puts("");
     }
-    for (i = 0; i < li->len; i++) {
-        printf("%d ", li->items[i]);
-    }
-    puts("");
     read_key();
 }
 
-void slist_dialog_search_for_element(struct slist* li)
+void slist_dialog_search_element(struct slist* li)
 {
-    int res, value;
     printf("\033[2J\033[H");
     printf("Какой элемент хотите найти: ");
+    int value;
     scanf("%d", &value);
-    res = slist_find(li, value);
+    int res = slist_find(li, value);
     if (res == -1) {
         puts("Данного элемента нет в списке!");
-        read_key();
-        return;
     } else {
         printf("Элемент %d присутствует в списке по индексу %d\n", li->items[res], res);
-        read_key();
     }
+    read_key();
 }
 
 void slist_dialog_add_element(struct slist* li)
 {
-    int elem;
     printf("\033[2J\033[H");
     if (slist_is_full(li)) {
         puts("Список заполнен! Удалите хотя бы один элемент, чтобы добавить новый.");
-        read_key();
-        return;
+    } else {
+        printf("Какой элемент вы хотели бы добавить в список: ");
+        int elem;
+        scanf("%d", &elem);
+        slist_insert(li, elem);
     }
-    printf("Какой элемент вы хотели бы добавить в список: ");
-    scanf("%d", &elem);
-    slist_insert(li, elem);
-    return;
+    read_key();
 }
 
-void delete_element(struct slist* li)
+void slist_dialog_remove_element(struct slist* li)
 {
-    int res_idx, value;
     printf("\033[2J\033[H");
     if (slist_is_empty(li)) {
         puts("Список пуст! Добавьте хотя бы один элемент, чтобы было что удалять.");
-        read_key();
-        return;
+    } else {
+        printf("Какой элемент вы хотели бы удалить: ");
+        int value;
+        scanf("%d", &value);
+        int res_idx = slist_find(li, value);
+        if (res_idx == -1) {
+            puts("Запрашиваемого вами элемента на удаление нет в списке!");
+        } else {
+            slist_remove(li, res_idx);
+        }
     }
-    printf("Какой элемент вы хотели бы удалить: ");
-    scanf("%d", &value);
-    res_idx = slist_find(li, value);
-    if (res_idx == -1) {
-        puts("Запрашиваемого вами элемента на удаление нет в списке!");
-        read_key();
-        return;
-    }
-    slist_remove(li, res_idx);
+    read_key();
 }
 
 void slist_dialog_mainloop()
 {
-    int size, res;
     printf("Введите размер списка: ");
+    int size;
     scanf("%d", &size);
     struct slist* li = new_slist(size);
-    for (;;) {
+    while (1) {
         printf("\033[2J\033[H");
         puts("Выберите опцию:");
-        slist_dialog_print_options();
+        slist_dialog_options();
         printf("Выберите желаемую опцию: ");
+        int res;
         scanf("%d", &res);
         switch (res) {
         case 1:
             print_slist(li);
             break;
         case 2:
-            slist_dialog_search_for_element(li);
+            slist_dialog_search_element(li);
             break;
         case 3:
             slist_dialog_add_element(li);
             break;
         case 4:
-            delete_element(li);
+            slist_dialog_remove_element(li);
             break;
         default:
             puts("Выбрана неверная опция!");

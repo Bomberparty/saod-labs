@@ -25,6 +25,10 @@ int sdlist_is_full(struct sdlist* pt);
 
 void sdlist_push(struct sdlist* pt, int data);
 
+void sdlist_insert_before(struct sdlist* pt, int data, int target_index);
+
+void sdlist_insert_after(struct sdlist* pt, int data, int target_index);
+
 void sdlist_remove(struct sdlist* pt, int index);
 
 int sdlist_find(struct sdlist* pt, int query);

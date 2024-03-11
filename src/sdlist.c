@@ -41,6 +41,46 @@ void sdlist_push(struct sdlist* pt, int data)
     pt->count++;
 }
 
+void sdlist_insert_before(struct sdlist* pt, int data, int target_index)
+{
+    int ffree = 0, prev_index = 0;
+    for (int i = 1; i < (pt->len + 1); i++) {
+        if (pt->items[i].is_free) {
+            ffree = i;
+            break;
+        }
+    }
+    if (target_index == pt->items[0].next_cell) {
+        pt->items[ffree].next_cell = pt->items[0].next_cell;
+        pt->items[0].next_cell = ffree;
+    } else {
+        prev_index = pt->items[0].next_cell;
+        while (pt->items[prev_index].next_cell != target_index)
+            prev_index = pt->items[prev_index].next_cell;
+        pt->items[ffree].next_cell = pt->items[prev_index].next_cell;
+        pt->items[prev_index].next_cell = ffree;
+    }
+    pt->items[ffree].data = data;
+    pt->items[ffree].is_free = 0;
+    pt->count++;
+}
+
+void sdlist_insert_after(struct sdlist* pt, int data, int target_index)
+{
+    int ffree = 0;
+    for (int i = 1; i < (pt->len + 1); i++) {
+        if (pt->items[i].is_free) {
+            ffree = i;
+            break;
+        }
+    }
+    pt->items[ffree].next_cell = pt->items[target_index].next_cell;
+    pt->items[target_index].next_cell = ffree;
+    pt->items[ffree].data = data;
+    pt->items[ffree].is_free = 0;
+    pt->count++;
+}
+
 void sdlist_remove(struct sdlist* pt, int index)
 {
     int prev_index = pt->items[0].next_cell,

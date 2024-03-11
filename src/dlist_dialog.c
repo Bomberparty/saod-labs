@@ -23,9 +23,11 @@ void dlist_dialog_mainloop()
             break;
         case 4:
             print_dlist(li);
+            read_key();
             break;
         case 5:
             print_dlist(bin_li);
+            read_key();
             break;
         default:
             puts("Выбрана неверная опция!");
@@ -55,7 +57,7 @@ void dlist_dialog_add_element(struct dlist* li, struct dlist* bin_li)
         printf("\t%d. Вставить элемент из вспомогательного списка\n", opt_i++);
     }
     printf("\t%d. Добавить новый элемент в конец списка\n", opt_i++);
-    printf("\t%d. Вставить элемент в список (для начала узнайте текущее состояние списка)\n", opt_i++);
+    printf("\t%d. Вставить элемент в список\n", opt_i++);
     printf("\t%d. Вернуться в главное меню\n", opt_i++);
     printf("Выберите предпочитаемую вами опцию: ");
     scanf("%d", &res);
@@ -118,22 +120,24 @@ void dlist_dialog_remove_element(struct dlist* li, struct dlist* bin_li)
     scanf("%d", &res);
     switch (res) {
     case 1:
+        print_dlist(li);
         printf("Какой бы вы хотели удалить элемент: ");
         scanf("%d", &element);
         index = dlist_find(li, element);
         if (index == -1) {
-            puts("Ошибка: выбранный вами элемент не найден!");
+            puts("Ошибка: выбранный вами элемент не найден в списке!");
             read_key();
             return;
         }
         free(dlist_remove(li, index));
         break;
     case 2:
+        print_dlist(li);
         printf("Какой бы вы хотели удалить элемент: ");
         scanf("%d", &element);
         index = dlist_find(li, element);
         if (index == -1) {
-            puts("Ошибка: выбранный вами элемент не найден!");
+            puts("Ошибка: выбранный вами элемент не найден в списке!");
             read_key();
             break;
         }
@@ -184,7 +188,6 @@ void print_dlist(struct dlist* li)
             current = current->next;
     }
     puts("");
-    read_key();
 }
 
 void dlist_dialog_push_element_to(struct dlist* li, struct dlist* bin_li)
@@ -196,12 +199,39 @@ void dlist_dialog_push_element_to(struct dlist* li, struct dlist* bin_li)
 
 void dlist_dialog_insert_element_to(struct dlist* li, struct dlist* bin_li)
 {
-    int index;
+    int index, opt;
+    printf("Вспомогательный стек: \n");
+    print_dlist(bin_li);
     struct dlist_node* bin_last = dlist_remove(bin_li, (bin_li->count - 1));
     bin_last->next = NULL;
-    printf("Введите индекс, на который вы хотите вставить элемент: ");
+    printf("Из стека выбран элемент %d\n", bin_last->data);
+    printf("Основной список: \n");
+    print_dlist(li);
+    printf("Введите значение элемента, который будет отправной точкой: ");
     scanf("%d", &index);
-    dlist_insert(li, bin_last, index);
+    index = dlist_find(li, index);
+    if (index == -1) {
+        puts("Ошибка: заданный элемент не найден в списке!");
+        read_key();
+        return;
+    }
+    puts("Выберите опцию: ");
+    puts("\t1. Вставить элемент до заданного ");
+    puts("\t2. Вставить элемент после заданного ");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        dlist_insert(li, bin_last, index);
+        break;
+    case 2:
+        dlist_insert(li, bin_last, index + 1);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
 }
 
 void dlist_dialog_push_element(struct dlist* li)
@@ -215,12 +245,35 @@ void dlist_dialog_push_element(struct dlist* li)
 
 void dlist_dialog_insert_element(struct dlist* li)
 {
-    int index;
+    int index, opt;
     struct dlist_node* el = (struct dlist_node*)malloc(sizeof(struct dlist_node));
     el->next = NULL;
-    printf("Введите элемент, который хотите добавить: ");
+    printf("Введите значение, которое хотите добавить: ");
     scanf("%d", &(el->data));
-    printf("Введите индекс, на который хотите вставить элемент: ");
+    print_dlist(li);
+    printf("Введите значение элемента, который будет отправной точкой: ");
     scanf("%d", &index);
-    dlist_insert(li, el, index);
+    index = dlist_find(li, index);
+    if (index == -1) {
+        puts("Ошибка: заданный элемент не найден!");
+        read_key();
+        return;
+    }
+    puts("Выберите опцию: ");
+    puts("\t1. Вставить элемент до заданного ");
+    puts("\t2. Вставить элемент после заданного ");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        dlist_insert(li, el, index);
+        break;
+    case 2:
+        dlist_insert(li, el, index + 1);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
 }

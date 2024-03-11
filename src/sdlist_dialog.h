@@ -16,4 +16,6 @@ void sdlist_dialog_remove_element(struct sdlist* li);
 void sdlist_dialog_search_for_element(struct sdlist* li);
 
 void print_sdlist(struct sdlist* li);
+
+void switch_dialog_insert(struct sdlist* li, int val);
 #endif
