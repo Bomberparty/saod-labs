@@ -54,49 +54,41 @@ void dstack_dialog_mainloop()
 
 void dstack_dialog_check_empty(struct stack* st)
 {
-    char end = 0;
-    for (;;) {
-        printf("\033[2J\033[H");
-        if (dstack_is_empty(st))
-            puts("Стек пуст!");
-        else
-            puts("В стеке есть элементы!");
-        read_key();
-        if (end) {
-            return;
-        }
-    }
+    printf("\033[2J\033[H");
+    if (dstack_is_empty(st))
+        puts("Стек пуст!");
+    else
+        puts("В стеке есть элементы!");
+    read_key();
 }
 
 void dstack_dialog_switch_add_el(struct stack* st, struct stack* bin_st)
 {
-    int ans;
-    int temp;
+    int ans, val, temp;
     printf("\033[2J\033[H");
     if (!(dstack_is_empty(bin_st))) {
         puts("1. Добавить элемент из вспомогательного стека");
         puts("2. Добавить новый элемент на вершину стека");
         printf("Выберите предпочитаемую вами опцию: ");
         scanf("%ld", &ans);
+        struct stack_node* top;
+        struct stack_node* bin_top;
         switch (ans) {
         case 1:
-            struct stack_node* top = st->top;
-            struct stack_node* bin_top = bin_st->top;
+            top = st->top;
+            bin_top = bin_st->top;
             bin_st->top = bin_top->prev;
             st->top = bin_top;
             bin_top->prev = top;
-            return;
+            break;
         case 2:
             printf("Введите число которое хотите добавить в стек: ");
-            {
-                int ans;
-                scanf("%d", &ans);
-                dstack_push(st, ans);
-            }
-            return;
+            scanf("%d", &val);
+            dstack_push(st, val);
+            break;
         default:
             puts("Выбрана неверная опция!");
-            return;
+            break;
         }
         return;
     }
@@ -133,20 +125,22 @@ void dstack_dialog_switch_del_el(struct stack* st, struct stack* bin_st)
         puts("2. Переместить во вспомогательный стек");
         printf("Выберите предпочитаемую вами опцию: ");
         scanf("%d", &ans);
+        struct stack_node* top;
+        struct stack_node* bin_top;
         switch (ans) {
         case 1:
             dstack_pop(st);
-            return;
+            break;
         case 2:
-            struct stack_node* top = st->top;
-            struct stack_node* bin_top = bin_st->top;
+            top = st->top;
+            bin_top = bin_st->top;
             st->top = top->prev;
             bin_st->top = top;
             top->prev = bin_top;
-            return;
+            break;
         default:
             puts("Выбрана неверная опция!\n");
-            return;
+            break;
         }
     } else {
         puts("Стек пуст! Удалять нечего!");
