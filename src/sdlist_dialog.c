@@ -44,17 +44,21 @@ void sdlist_dialog_options()
 
 void sdlist_dialog_add_element(struct sdlist* li)
 {
-    int el;
+    int val;
     printf("\033[2J\033[H");
     if (sdlist_is_full(li)) {
         puts("Список заполнен! Освободите место, чтобы поместить туда что-либо!");
         read_key();
         return;
     }
-    printf("Какой элемент вы бы хотели добавить в список: ");
-    scanf("%d", &el);
-    sdlist_push(li, el);
-    printf("Элемент %d добавлен в список!\n", el);
+    printf("Какое число вы бы хотели добавить в список: ");
+    scanf("%d", &val);
+    if (sdlist_is_empty(li)) {
+        sdlist_push(li, val);
+        printf("Элемент %d добавлен в список!\n", val);
+    } else {
+        switch_dialog_insert(li, val);
+    }
     read_key();
 }
 
@@ -114,4 +118,32 @@ void print_sdlist(struct sdlist* li)
     }
     puts("");
     read_key();
+}
+
+void switch_dialog_insert(struct sdlist* li, int val)
+{
+    int target, opt;
+    printf("Какое число будем считать отправной точкой: ");
+    scanf("%d", &target);
+    target = sdlist_find(li, target);
+    if (target == -1) {
+        puts("Ошибка: запрашиваемый элемент не найден!");
+        return;
+    }
+    puts("Выбрать опцию: ");
+    puts("\t1. Добавить перед элементом");
+    puts("\t2. Добавить после элемента");
+    printf("Выберите опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        sdlist_insert_before(li, val, target);
+        break;
+    case 2:
+        sdlist_insert_after(li, val, target);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        break;
+    }
 }
