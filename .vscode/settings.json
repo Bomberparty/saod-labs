@@ -7,6 +7,9 @@
         "stddef.h": "c",
         "sdlist_dialog.h": "c",
         "dlist_dialog.h": "c",
-        "stdlib.h": "c"
+        "stdlib.h": "c",
+        "slist_dialog.h": "c",
+        "readkey.h": "c",
+        "slist.h": "c"
     }
 }
