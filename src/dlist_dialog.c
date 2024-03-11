@@ -196,12 +196,34 @@ void dlist_dialog_push_element_to(struct dlist* li, struct dlist* bin_li)
 
 void dlist_dialog_insert_element_to(struct dlist* li, struct dlist* bin_li)
 {
-    int index;
+    int index, opt;
     struct dlist_node* bin_last = dlist_remove(bin_li, (bin_li->count - 1));
     bin_last->next = NULL;
-    printf("Введите индекс, на который вы хотите вставить элемент: ");
+    printf("Введите значение элемента, который будет отправной точкой: ");
     scanf("%d", &index);
-    dlist_insert(li, bin_last, index);
+    index = dlist_find(li, index);
+    if (index == -1) {
+        puts("Ошибка: запрашиваемый элемент не найден!");
+        read_key();
+        return;
+    }
+    puts("Выберите опцию: ");
+    puts("\t1. Вставить элемент до заданного ");
+    puts("\t2. Вставить элемент после заданного ");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        dlist_insert(li, bin_last, index);
+        break;
+    case 2:
+        dlist_insert(li, bin_last, index + 1);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
 }
 
 void dlist_dialog_push_element(struct dlist* li)
@@ -215,12 +237,34 @@ void dlist_dialog_push_element(struct dlist* li)
 
 void dlist_dialog_insert_element(struct dlist* li)
 {
-    int index;
+    int index, opt;
     struct dlist_node* el = (struct dlist_node*)malloc(sizeof(struct dlist_node));
     el->next = NULL;
-    printf("Введите элемент, который хотите добавить: ");
+    printf("Введите значение, которое хотите добавить: ");
     scanf("%d", &(el->data));
-    printf("Введите индекс, на который хотите вставить элемент: ");
+    printf("Введите значение элемента, который будет отправной точкой: ");
     scanf("%d", &index);
-    dlist_insert(li, el, index);
+    index = dlist_find(li, index);
+    if (index == -1) {
+        puts("Ошибка: запрашиваемый элемент не найден!");
+        read_key();
+        return;
+    }
+    puts("Выберите опцию: ");
+    puts("\t1. Вставить элемент до заданного ");
+    puts("\t2. Вставить элемент после заданного ");
+    printf("Выберите предпочитаемую вами опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        dlist_insert(li, el, index);
+        break;
+    case 2:
+        dlist_insert(li, el, index + 1);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        read_key();
+        break;
+    }
 }
