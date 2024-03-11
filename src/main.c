@@ -21,24 +21,31 @@ int main()
     scanf("%d", &opt_i);
     switch (opt_i) {
     case 1:
+        printf("\033[2J\033[H");
         dstack_dialog_mainloop();
         break;
     case 2:
+        printf("\033[2J\033[H");
         squeue_dialog_mainloop();
         break;
     case 3:
+        printf("\033[2J\033[H");
         dqueue_dialog_mainloop();
         break;
     case 4:
+        printf("\033[2J\033[H");
         slist_dialog_mainloop();
         break;
     case 5:
+        printf("\033[2J\033[H");
         sdlist_dialog_mainloop();
         break;
     case 6:
+        printf("\033[2J\033[H");
         dlist_dialog_mainloop();
         break;
     case 7:
+        printf("\033[2J\033[H");
         ddlist_dialog_mainloop();
         break;
     default:
