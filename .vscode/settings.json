@@ -11,5 +11,6 @@
         "slist_dialog.h": "c",
         "readkey.h": "c",
         "slist.h": "c"
-    }
+    },
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
 }
