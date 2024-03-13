@@ -1,5 +1,10 @@
 #include "slist_dialog.h"
 
+#include "readkey.h"
+#include "slist.h"
+#include <stdio.h>
+#include <stdlib.h>
+
 void slist_dialog_options()
 {
     puts("\t1. Вывести текущее состояние списка");

@@ -1,9 +1,7 @@
 #ifndef SQUEUE_DIALOG_H
 #define SQUEUE_DIALOG_H
 
-#include "readkey.h"
 #include "squeue.h"
-#include <stdio.h>
 
 void squeue_dialog_mainloop();
 

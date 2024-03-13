@@ -1,5 +1,13 @@
 #include "dstack_dialog.h"
 
+#include "dstack.h"
+#include "readkey.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+
 void dstack_dialog_mainloop()
 {
     struct stack* st = new_dstack();

@@ -1,5 +1,10 @@
 #include "sdlist_dialog.h"
 
+#include "readkey.h"
+#include "sdlist.h"
+#include <stdio.h>
+#include <stdlib.h>
+
 void sdlist_dialog_mainloop()
 {
     int len, res;

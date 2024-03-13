@@ -10,7 +10,10 @@
         "stdlib.h": "c",
         "slist_dialog.h": "c",
         "readkey.h": "c",
-        "slist.h": "c"
+        "slist.h": "c",
+        "string.h": "c",
+        "math.h": "c",
+        "dstack.h": "c"
     },
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
 }

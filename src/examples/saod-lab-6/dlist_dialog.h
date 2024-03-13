@@ -4,6 +4,7 @@
 #include "dlist.h"
 #include "readkey.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void dlist_dialog_mainloop();
 

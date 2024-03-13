@@ -4,6 +4,7 @@
 #include "readkey.h"
 #include "slist.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 void slist_dialog_options();
 

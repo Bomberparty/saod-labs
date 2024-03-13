@@ -1,5 +1,9 @@
 #include "squeue_dialog.h"
 
+#include "readkey.h"
+#include <stdio.h>
+#include <stdlib.h>
+
 void squeue_dialog_mainloop()
 {
     printf("\033[2J\033[H");

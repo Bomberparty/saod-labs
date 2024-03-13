@@ -1,5 +1,10 @@
 #include "ddlist_dialog.h"
 
+#include "ddlist.h"
+#include "readkey.h"
+#include <stdio.h>
+#include <stdlib.h>
+
 void ddlist_dialog_mainloop()
 {
     int res;
