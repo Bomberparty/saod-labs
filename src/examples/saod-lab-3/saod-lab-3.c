@@ -1,5 +1,12 @@
 #include "dqueue_dialog.h"
 
+#include "dqueue.h"
+#include "dqueue_defs.h"
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
 void dqueue_dialog_mainloop()
 {
     struct dqueue* qu = new_dqueue();
