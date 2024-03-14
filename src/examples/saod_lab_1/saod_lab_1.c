@@ -1,14 +1,13 @@
-#include "dstack_dialog.h"
+#include "saod_lab_1.h"
 
 #include "dstack.h"
 #include "readkey.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <time.h>
 
-void dstack_dialog_mainloop()
+void lab_1_dialog_mainloop()
 {
     struct stack* st = new_dstack();
     struct stack* bin_st = new_dstack();
