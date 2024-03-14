@@ -1,5 +1,5 @@
-#ifndef DQUEUE_DEFS_H
-#define DQUEUE_DEFS_H
+#ifndef SAOD_LAB_3_DEFS_H
+#define SAOD_LAB_3_DEFS_H
 
 #define MAX_DEL_ELEM 3
 

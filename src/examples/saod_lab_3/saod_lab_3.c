@@ -1,13 +1,14 @@
-#include "dqueue_dialog.h"
+#include "saod_lab_3.h"
+#include "saod_lab_3_defs.h"
 
 #include "dqueue.h"
-#include "dqueue_defs.h"
 #include <math.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
 
-void dqueue_dialog_mainloop()
+void lab_3_dialog_mainloop()
 {
     struct dqueue* qu = new_dqueue();
     int cur_time, n_rand, del_add;

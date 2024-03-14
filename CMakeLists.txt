@@ -36,7 +36,7 @@ endfunction()
 
 add_lab_target(saod_lab_1)
 add_lab_target(saod_lab_2)
-add_lab_target(saod-lab-3)
+add_lab_target(saod_lab_3)
 add_lab_target(saod-lab-4)
 add_lab_target(saod-lab-5)
 add_lab_target(saod-lab-6)
