@@ -1,7 +1,8 @@
-#include "slist_dialog.h"
+#include "saod_lab_4.h"
 
 #include "readkey.h"
 #include "slist.h"
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -76,7 +77,7 @@ void slist_dialog_remove_element(struct slist* li)
     read_key();
 }
 
-void slist_dialog_mainloop()
+void lab_4_dialog_mainloop()
 {
     printf("Введите размер списка: ");
     int size;
