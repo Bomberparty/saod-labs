@@ -34,7 +34,7 @@ function(add_lab_target LAB_NAME)
     target_include_directories(${LAB_NAME} PRIVATE "src/examples/${LAB_NAME}")
 endfunction()
 
-add_lab_target(saod-lab-1)
+add_lab_target(saod_lab_1)
 add_lab_target(saod-lab-2)
 add_lab_target(saod-lab-3)
 add_lab_target(saod-lab-4)

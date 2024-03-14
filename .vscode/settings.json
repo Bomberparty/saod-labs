@@ -13,7 +13,9 @@
         "slist.h": "c",
         "string.h": "c",
         "math.h": "c",
-        "dstack.h": "c"
+        "dstack.h": "c",
+        "time.h": "c",
+        "saod_lab_1.h": "c"
     },
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
 }
