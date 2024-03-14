@@ -1,11 +1,11 @@
-#include "sdlist_dialog.h"
+#include "saod_lab_5.h"
 
 #include "readkey.h"
 #include "sdlist.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-void sdlist_dialog_mainloop()
+void lab_5_dialog_mainloop()
 {
     int len, res;
     printf("\033[2J\033[H");
