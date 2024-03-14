@@ -1,10 +1,11 @@
-#include "squeue_dialog.h"
+#include "saod_lab_2.h"
 
 #include "readkey.h"
+#include "squeue.h"
 #include <stdio.h>
 #include <stdlib.h>
 
-void squeue_dialog_mainloop()
+void lab_2_dialog_mainloop()
 {
     printf("\033[2J\033[H");
     int ans;
