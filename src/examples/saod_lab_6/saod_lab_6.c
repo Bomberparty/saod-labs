@@ -1,46 +1,9 @@
-#include "dlist_dialog.h"
+#include "saod_lab_6.h"
 
 #include "dlist.h"
 #include "readkey.h"
 #include <stdio.h>
 #include <stdlib.h>
-
-void dlist_dialog_mainloop()
-{
-    int res;
-    printf("\033[2J\033[H");
-    struct dlist* li = new_dlist();
-    struct dlist* bin_li = new_dlist();
-    for (;;) {
-        printf("\033[2J\033[H");
-        dlist_dialog_options();
-        printf("Выберите предпочитаемую вами опцию: ");
-        scanf("%d", &res);
-        switch (res) {
-        case 1:
-            dlist_dialog_add_element(li, bin_li);
-            break;
-        case 2:
-            dlist_dialog_remove_element(li, bin_li);
-            break;
-        case 3:
-            dlist_dialog_search_for_element(li);
-            break;
-        case 4:
-            print_dlist(li);
-            read_key();
-            break;
-        case 5:
-            print_dlist(bin_li);
-            read_key();
-            break;
-        default:
-            puts("Выбрана неверная опция!");
-            read_key();
-            break;
-        }
-    }
-}
 
 void dlist_dialog_options()
 {
@@ -280,5 +243,42 @@ void dlist_dialog_insert_element(struct dlist* li)
         puts("Выбрана неверная опция!");
         read_key();
         break;
+    }
+}
+
+void lab_6_dialog_mainloop()
+{
+    int res;
+    printf("\033[2J\033[H");
+    struct dlist* li = new_dlist();
+    struct dlist* bin_li = new_dlist();
+    for (;;) {
+        printf("\033[2J\033[H");
+        dlist_dialog_options();
+        printf("Выберите предпочитаемую вами опцию: ");
+        scanf("%d", &res);
+        switch (res) {
+        case 1:
+            dlist_dialog_add_element(li, bin_li);
+            break;
+        case 2:
+            dlist_dialog_remove_element(li, bin_li);
+            break;
+        case 3:
+            dlist_dialog_search_for_element(li);
+            break;
+        case 4:
+            print_dlist(li);
+            read_key();
+            break;
+        case 5:
+            print_dlist(bin_li);
+            read_key();
+            break;
+        default:
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
     }
 }
