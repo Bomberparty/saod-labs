@@ -17,7 +17,8 @@
         "time.h": "c",
         "saod_lab_1.h": "c",
         "saod_lab_3_defs.h": "c",
-        "dqueue.h": "c"
+        "dqueue.h": "c",
+        "saod_lab_6.h": "c"
     },
     "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
 }
