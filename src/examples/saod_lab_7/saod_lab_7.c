@@ -98,28 +98,11 @@ void ddlist_dialog_insert_element(struct ddlist* li)
 
 void ddlist_dialog_add_element(struct ddlist* li)
 {
-    int el, res, index;
     printf("\033[2J\033[H");
-    printf("\t1. Добавить новый элемент в конец списка\n");
-    printf("\t2. Вставить элемент в список\n");
-    printf("\t3. Вернуться в главное меню\n");
-    printf("Выберите предпочитаемую вами опцию: ");
-    scanf("%d", &res);
-    switch (res) {
-    case 1:
+    if (ddlist_is_empty(li))
         ddlist_dialog_push_element(li);
-        break;
-    case 2:
+    else
         ddlist_dialog_insert_element(li);
-        break;
-    case 3:
-        return;
-        break;
-    default:
-        puts("Выбрана неверная опция!");
-        read_key();
-        break;
-    }
 }
 
 void ddlist_dialog_remove_element(struct ddlist* li)
