@@ -19,14 +19,14 @@ void print_ddlist(struct ddlist* li)
 {
     printf("\033[2J\033[H");
     struct ddlist_node* current = li->first;
-    printf("Текущее состояние списка: \n");
+    printf("Текущее состояние списка: ");
     if (ddlist_is_empty(li)) {
         puts("список пуcт!");
         read_key();
         return;
     }
     for (int i = 0; i < li->count; i++) {
-        printf(" %d | %d \n", i, current->data);
+        printf("%d ", current->data);
         current = current->next;
     }
     puts("");
@@ -36,14 +36,14 @@ void print_ddlist_reverse(struct ddlist* li)
 {
     printf("\033[2J\033[H");
     struct ddlist_node* current = li->first->prev;
-    printf("Текущее состояние списка в обратном порядке: \n");
+    printf("Текущее состояние списка в обратном порядке: ");
     if (ddlist_is_empty(li)) {
         puts("список пуст!");
         read_key();
         return;
     }
     for (int i = li->count - 1; i >= 0; i--) {
-        printf(" %d | %d \n", i, current->data);
+        printf("%d ", current->data);
         current = current->prev;
     }
     puts("");
