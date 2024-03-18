@@ -4,7 +4,6 @@ project(saod-labs C)
 
 set(CMAKE_C_COMPILER gcc)
 
-# Создание динамической библиотеки из папки lib
 add_library(structs SHARED
     src/lib/ddlist.c
     src/lib/dlist.c
@@ -16,14 +15,12 @@ add_library(structs SHARED
 )
 target_include_directories(structs PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/lib")
 
-# Создание статической приватной библиотеки из папки utils
 add_library(utils STATIC
     src/utils/readkey.c
 )
 target_include_directories(utils PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src/utils")
 
 
-# Компиляция каждой лабы из examples/saod-lab-X с подключением двух библиотек
 function(add_lab_target LAB_NAME)
     add_executable(${LAB_NAME}
         "src/examples/${LAB_NAME}/main.c"
