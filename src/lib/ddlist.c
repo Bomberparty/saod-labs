@@ -1,11 +1,10 @@
 #include "ddlist.h"
 
-struct ddlist* new_ddlist(void (*free_data)(void*))
+struct ddlist* new_ddlist()
 {
     struct ddlist* pt = (struct ddlist*)malloc(sizeof(struct ddlist));
     pt->first = NULL;
     pt->count = 0;
-    pt->free_data = free_data;
     return pt;
 }
 
@@ -80,10 +79,6 @@ struct ddlist_node* ddlist_remove(struct ddlist* pt, int index)
     if (index == 0)
         pt->first = cur_next;
     pt->count--;
-
-    // Free the data using the provided function pointer
-    pt->free_data(current->data);
-
     return current;
 }
 

@@ -13,10 +13,9 @@ struct ddlist_node {
 struct ddlist {
     struct ddlist_node* first;
     int count;
-    void (*free_data)(void*); // Function pointer to free data
 };
 
-struct ddlist* new_ddlist(void (*free_data)(void*));
+struct ddlist* new_ddlist();
 
 struct ddlist_node* new_ddlist_node(void* data, struct ddlist_node* prev, struct ddlist_node* next);
 
