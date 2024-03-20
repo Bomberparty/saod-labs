@@ -144,41 +144,82 @@
 //     }
 // }
 
-void free_int(void* data)
+// Функция для сравнения двух списков целых чисел
+int compare_int_lists(void* a, void* b)
 {
-    // Do nothing, since int values don't need to be freed
-}
+    struct ddlist* list_a = (struct ddlist*)a;
+    struct ddlist* list_b = (struct ddlist*)b;
 
-int compare_ints(void* a, void* b)
-{
-    return *(int*)a - *(int*)b;
+    // Если количество элементов в списках различается, они не равны
+    if (list_a->count != list_b->count) {
+        return list_a->count - list_b->count;
+    }
+
+    // Сравнить элементы списков по порядку
+    struct ddlist_node* current_a = list_a->first;
+    struct ddlist_node* current_b = list_b->first;
+    for (int i = 0; i < list_a->count; i++) {
+        int* data_a = (int*)current_a->data;
+        int* data_b = (int*)current_b->data;
+        if (*data_a != *data_b) {
+            return *data_a - *data_b;
+        }
+        current_a = current_a->next;
+        current_b = current_b->next;
+    }
+
+    // Если все элементы совпадают, списки равны
+    return 0;
 }
 
 void lab_7_dialog_mainloop()
 {
-    struct ddlist* list = new_ddlist(free_int);
+    // Создать полиморфный список для хранения списков целых чисел
+    struct ddlist* list_of_lists = new_ddlist();
 
-    int data1 = 42;
-    int data2 = 27;
-    int data3 = 63;
+    // Создать несколько списков целых чисел
+    struct ddlist* int_list1 = new_ddlist(free);
+    int_list1->count = 3;
+    int_list1->first = new_ddlist_node(malloc(sizeof(int)), NULL, NULL);
+    *(int*)(int_list1->first->data) = 1;
+    int_list1->first->next = new_ddlist_node(malloc(sizeof(int)), int_list1->first, NULL);
+    *(int*)(int_list1->first->next->data) = 2;
+    int_list1->first->next->next = new_ddlist_node(malloc(sizeof(int)), int_list1->first->next, int_list1->first);
+    *(int*)(int_list1->first->next->next->data) = 3;
+    int_list1->first->prev = int_list1->first->next->next;
 
-    struct ddlist_node* node1 = new_ddlist_node(&data1, NULL, NULL);
-    struct ddlist_node* node2 = new_ddlist_node(&data2, NULL, NULL);
-    struct ddlist_node* node3 = new_ddlist_node(&data3, NULL, NULL);
+    struct ddlist* int_list2 = new_ddlist(free);
+    int_list2->count = 2;
+    int_list2->first = new_ddlist_node(malloc(sizeof(int)), NULL, NULL);
+    *(int*)(int_list2->first->data) = 4;
+    int_list2->first->next = new_ddlist_node(malloc(sizeof(int)), int_list2->first, NULL);
+    *(int*)(int_list2->first->next->data) = 5;
+    int_list2->first->next->prev = int_list2->first;
+    int_list2->first->prev = int_list2->first->next;
 
-    ddlist_push(list, node1);
-    ddlist_push(list, node2);
-    ddlist_push(list, node3);
+    // Добавить списки целых чисел в полиморфный список
+    struct ddlist_node* node1 = new_ddlist_node(int_list1, NULL, NULL);
+    struct ddlist_node* node2 = new_ddlist_node(int_list2, NULL, NULL);
+    ddlist_push(list_of_lists, node1);
+    ddlist_push(list_of_lists, node2);
 
-    int query = 27;
-    int index = ddlist_find(list, &query, compare_ints);
-    printf("Index of %d: %d\n", query, index);
+    // Найти индекс списка [4, 5] в полиморфном списке
+    int query_index = ddlist_find(list_of_lists, int_list2, compare_int_lists);
+    printf("Index of [4, 5]: %d\n", query_index);
 
-    struct ddlist_node* removed = ddlist_remove(list, index);
-    printf("Removed node: %d\n", *(int*)removed->data);
+    // Удалить список [4, 5] из полиморфного списка
+    struct ddlist_node* removed_node = ddlist_remove(list_of_lists, query_index);
+    printf("Removed node data: ");
+    struct ddlist* removed_list = (struct ddlist*)removed_node->data;
+    struct ddlist_node* current = removed_list->first;
+    for (int i = 0; i < removed_list->count; i++) {
+        printf("%d ", *(int*)current->data);
+        current = current->next;
+    }
+    printf("\n");
 
-    // Free the removed node (but not the data, since it's an int)
-    free(removed);
+    // Освободить память, занятую удаленным узлом полиморфного списка
+    free(removed_node);
 
     return;
 }
