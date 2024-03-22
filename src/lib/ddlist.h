@@ -28,5 +28,4 @@ void ddlist_insert(struct ddlist* pt, struct ddlist_node* data, int index);
 struct ddlist_node* ddlist_remove(struct ddlist* pt, int index);
 
 int ddlist_find(struct ddlist* pt, void* query, int (*compare)(void*, void*));
-
 #endif
