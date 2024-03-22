@@ -146,7 +146,7 @@ void ddlist_dialog_search_for_element(struct ddlist* li)
         read_key();
         return;
     } else {
-        printf("Элемент %d присутствует в списке!\n", query);
+        printf("Элемент %d присутствует в списке!\n", *query);
         read_key();
         return;
     }
