@@ -8,7 +8,7 @@ struct ddlist* new_ddlist()
     return pt;
 }
 
-struct ddlist_node* new_ddlist_node(int data, struct ddlist_node* prev, struct ddlist_node* next)
+struct ddlist_node* new_ddlist_node(void* data, struct ddlist_node* prev, struct ddlist_node* next)
 {
     struct ddlist_node* nd = (struct ddlist_node*)malloc(sizeof(struct ddlist_node));
     nd->data = data;
@@ -82,11 +82,11 @@ struct ddlist_node* ddlist_remove(struct ddlist* pt, int index)
     return current;
 }
 
-int ddlist_find(struct ddlist* pt, int query)
+int ddlist_find(struct ddlist* pt, void* query, int (*compare)(void*, void*))
 {
     struct ddlist_node* current = pt->first;
     for (int i = 0; i < pt->count; i++) {
-        if (current->data == query)
+        if (compare(current->data, query) == 0)
             return i;
         else
             current = current->next;
