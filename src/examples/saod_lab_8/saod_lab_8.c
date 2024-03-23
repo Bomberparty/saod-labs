@@ -1,4 +1,5 @@
 #include "saod_lab_8.h"
+
 #include "ddlist.h"
 #include "readkey.h"
 #include <stdio.h>
@@ -21,15 +22,15 @@ void lab_8_print_list(struct ddlist* li)
     struct ddlist_node* current = li->first;
     for (int i = 0; i < li->count; i++) {
         struct ddlist* current_list = (struct ddlist*)current->data;
-        printf("[ ");
+        printf("%d: [ ", i);
         struct ddlist_node* current_item = current_list->first;
-        for (int j = 0; i < current_list->count; j++) {
+        for (int j = 0; j < current_list->count; j++) {
             printf("%d", *(int*)current_item->data);
-            if (j < current_list->count - 2)
+            if (j < current_list->count - 1)
                 printf(", ");
             current_item = current_item->next;
         }
-        printf("], \n");
+        printf(" ], \n");
         current = current->next;
     }
 }
@@ -65,44 +66,55 @@ void lab_8_add_new_list(struct ddlist* head_list)
     struct ddlist* new_list = new_ddlist();
     struct ddlist_node* new_element = new_ddlist_node((void*)new_list, NULL, NULL);
     ddlist_push(head_list, new_element);
-    puts("Добавлен новый список!");
+    printf("Добавлен новый %d список!\n", head_list->count);
 }
 
 void lab_8_add_element_to_the_list(struct ddlist* head_list)
 {
-    int index, opt_i, insert_after;
+    int index, opt_i, insert_after, list_id;
     if (ddlist_is_empty(head_list)) {
+        printf("\033[2J\033[H");
         puts("Сначала создайте список внутри списка!");
+        read_key();
         return;
     }
-    int* query = (int*)malloc(sizeof(int));
     struct ddlist_node* current = head_list->first;
     for (;;) {
         printf("\033[2J\033[H");
         lab_8_print_list(head_list);
-        printf("Введите значение элемента, который будет являться отправной точкой: ");
-        scanf("%d", query);
-        current = head_list->first;
-        for (int i = 0; i < head_list->count; i++) {
-            index = ddlist_find((struct ddlist*)current->data, (void*)query, lab_8_compare_ints);
-            if (index == -1) {
-                current = current->next;
-                continue;
-            } else {
-                break;
-            }
+        printf("Выберите порядковый номер списка, в который добавим элемент: ");
+        scanf("%d", &list_id);
+        if (list_id > head_list->count - 1) {
+            puts("Неверный порядковый номер!");
+            read_key();
+        } else {
+            break;
         }
+    }
+    for (int i = 0; i < list_id; i++)
+        current = current->next;
+    for (;;) {
+        printf("\033[2J\033[H");
+        if (ddlist_is_empty((struct ddlist*)current->data))
+            break;
+        printf("Введите значение элемента, который будет являться отправной точкой: ");
+        int* query = (int*)malloc(sizeof(int));
+        scanf("%d", query);
+        index = ddlist_find((struct ddlist*)current->data, (void*)query, lab_8_compare_ints);
         if (index == -1) {
             puts("Такой элемент не найден! Попробуйте выбрать другой!");
             read_key();
         } else {
-            puts("Элемент найден!");
+            printf("Элемент %d найден!\n", *query);
+            read_key();
             break;
         }
     }
     for (;;) {
         insert_after = -1;
         printf("\033[2J\033[H");
+        if (ddlist_is_empty((struct ddlist*)current->data))
+            break;
         puts("Выберите, с какой стороны добавить элемент:");
         puts("\t1. Вставить элемент до");
         puts("\t2. Вставить элемент после");
@@ -123,14 +135,22 @@ void lab_8_add_element_to_the_list(struct ddlist* head_list)
         if (insert_after == 1 || insert_after == 0)
             break;
     }
+    printf("\033[2J\033[H");
     printf("Введите значение, которое хотите вставить: ");
     int* num = (int*)malloc(sizeof(int));
     scanf("%d", num);
     struct ddlist_node* new_element = new_ddlist_node((void*)num, NULL, NULL);
-    ddlist_insert((struct ddlist*)current->data, new_element, index);
+    if (ddlist_is_empty((struct ddlist*)current->data)) {
+        ddlist_push((struct ddlist*)current->data, new_element);
+        return;
+    }
+    if (insert_after == 1)
+        ddlist_insert((struct ddlist*)current->data, new_element, index + 1);
+    else
+        ddlist_insert((struct ddlist*)current->data, new_element, index);
 }
 
-lab_8_delete_element(struct ddlist* head_list)
+void lab_8_delete_element(struct ddlist* head_list)
 {
     printf("\033[2J\033[H");
     printf("Введите значение, которое хотите удалить: ");
@@ -138,37 +158,48 @@ lab_8_delete_element(struct ddlist* head_list)
     scanf("%d", query);
 }
 
+void lab_8_delete_list(struct ddlist* head_list)
+{
+    int list_id;
+    lab_8_print_list(head_list);
+    printf("Выберите порядковый номер списка, который хотите удалить: ");
+    scanf("%d", &list_id);
+}
+
 void lab_8_dialog_mainloop()
 {
     int opt_i;
-    printf("\033[2J\033[H");
-    lab_8_dialog_options();
-    printf("Выберите предпочитаемую опцию: ");
-    scanf("%d", &opt_i);
     struct ddlist* head_list = new_ddlist();
-    switch (opt_i) {
-    case 1:
-        lab_8_print_list(head_list);
-        read_key();
-        break;
-    case 2:
-        lab_8_search_for_element(head_list);
-        break;
-    case 3:
-        lab_8_add_new_list(head_list);
-        break;
-    case 4:
-        lab_8_add_element_to_the_list(head_list);
-        break;
-    case 5:
-        lab_8_delete_element(head_list);
-        break;
-    case 6:
-        lab_8_delete_list();
-        break;
-    default:
-        puts("Выбрана неверная опция!");
-        read_key();
-        break;
+    for (;;) {
+        printf("\033[2J\033[H");
+        lab_8_dialog_options();
+        printf("Выберите предпочитаемую опцию: ");
+        scanf("%d", &opt_i);
+        switch (opt_i) {
+        case 1:
+            lab_8_print_list(head_list);
+            read_key();
+            break;
+        case 2:
+            lab_8_search_for_element(head_list);
+            break;
+        case 3:
+            lab_8_add_new_list(head_list);
+            read_key();
+            break;
+        case 4:
+            lab_8_add_element_to_the_list(head_list);
+            break;
+        case 5:
+            lab_8_delete_element(head_list);
+            break;
+        case 6:
+            lab_8_delete_list(head_list);
+            break;
+        default:
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
     }
 }
