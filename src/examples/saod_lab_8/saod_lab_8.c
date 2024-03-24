@@ -40,24 +40,25 @@ int lab_8_compare_ints(void* a, void* b)
     return !(*(int*)a == *(int*)b);
 }
 
-void lab_8_search_for_element(struct ddlist* li)
+int* lab_8_search_for_element(struct ddlist* li, int* query)
 {
-    int* query = (int*)malloc(sizeof(int));
-    printf("\033[2J\033[H");
-    printf("Введите поисковый запрос: ");
-    scanf("%d", query);
+    int* res = (int*)malloc(sizeof(int) * 2);
     struct ddlist_node* current = li->first;
     for (int i = 0; i < li->count; i++) {
-        if (ddlist_find((struct ddlist*)current->data, query, lab_8_compare_ints) != -1) {
+        res[0] = i;
+        res[1] = ddlist_find((struct ddlist*)current->data, query, lab_8_compare_ints);
+        if (res[1] != -1) {
             puts("Элемент присутствует в одном из списков!");
             read_key();
-            return;
+            return res;
         } else {
             current = current->next;
         }
     }
     puts("Элемент отсутствует в списках!");
     read_key();
+    res[0] = -1;
+    return res;
 }
 
 void lab_8_add_new_list(struct ddlist* head_list)
@@ -152,24 +153,54 @@ void lab_8_add_element_to_the_list(struct ddlist* head_list)
 
 void lab_8_delete_element(struct ddlist* head_list)
 {
-    printf("\033[2J\033[H");
-    printf("Введите значение, которое хотите удалить: ");
-    int* query = (int*)malloc(sizeof(int));
-    scanf("%d", query);
+    int* index = (int*)malloc(sizeof(int) * 2);
+    for (;;) {
+        printf("\033[2J\033[H");
+        lab_8_print_list(head_list);
+        printf("Введите значение, которое хотите удалить: ");
+        int* query = (int*)malloc(sizeof(int));
+        scanf("%d", query);
+        index = lab_8_search_for_element(head_list, query);
+        if (index[0] != -1) {
+            break;
+        }
+    }
+    struct ddlist_node* current_list = head_list->first;
+    for (int i = 0; i < index[0]; i++)
+        current_list = current_list->next;
+    free(ddlist_remove((struct ddlist*)current_list->data, index[1]));
 }
 
 void lab_8_delete_list(struct ddlist* head_list)
 {
     int list_id;
-    lab_8_print_list(head_list);
-    printf("Выберите порядковый номер списка, который хотите удалить: ");
-    scanf("%d", &list_id);
+    for (;;) {
+        printf("\033[2J\033[H");
+        lab_8_print_list(head_list);
+        printf("Выберите порядковый номер списка, который хотите удалить: ");
+        scanf("%d", &list_id);
+        if (list_id > head_list->count - 1) {
+            puts("Неверный порядковый номер списка! Введите заново!");
+            read_key();
+        } else {
+            break;
+        }
+    }
+    struct ddlist_node* current = head_list->first;
+    for (int i = 0; i < list_id; i++)
+        current = current->next;
+    struct ddlist* current_list = (struct ddlist*)current->data;
+    while (current_list->count) {
+        free(ddlist_remove(current_list, 0));
+    }
+    free(ddlist_remove(head_list, list_id));
 }
 
 void lab_8_dialog_mainloop()
 {
     int opt_i;
     struct ddlist* head_list = new_ddlist();
+    int* query = (int*)malloc(sizeof(int));
     for (;;) {
         printf("\033[2J\033[H");
         lab_8_dialog_options();
@@ -181,7 +212,10 @@ void lab_8_dialog_mainloop()
             read_key();
             break;
         case 2:
-            lab_8_search_for_element(head_list);
+            printf("\033[2J\033[H");
+            printf("Введите поисковый запрос: ");
+            scanf("%d", query);
+            lab_8_search_for_element(head_list, query);
             break;
         case 3:
             lab_8_add_new_list(head_list);
