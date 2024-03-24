@@ -32,3 +32,29 @@ struct bbtree_node* new_bbtree_node(void* data, struct bbtree_node* left, struct
     element->right = right;
     return element;
 }
+
+void forward_traversal(struct bbtree_node* root, int level, void (*print_element)(char*, int))
+{
+    print_element((char*)root->data, level * 4);
+    level++;
+    forward_traversal(root->right, level, print_element);
+    forward_traversal(root->left, level, print_element);
+}
+
+void symmetric_traversal(struct bbtree_node* root, int level, void (*print_element)(char*, int))
+{
+    if (root == NULL)
+        return;
+    symmetrc_traversal(root->left, level + 1, print_element);
+    print_element((char*)root->data, level * 4);
+    symmetric_traversal(root->right, level + 1, print_element);
+}
+
+void reversed_symmetric_traversal(struct bbtree_node* root, int level, void (*print_element)(char*, int))
+{
+    if (root == NULL)
+        return;
+    symmetrc_traversal(root->right, level + 1, print_element);
+    print_element((char*)root->data, level * 4);
+    symmetric_traversal(root->left, level + 1, print_element);
+}
