@@ -73,8 +73,10 @@ void lab_8_add_new_list(struct ddlist* head_list)
         for (;;) {
             printf("\033[2J\033[H");
             lab_8_print_list(head_list);
-            printf("Выберите порядковый номер списка, который будет являться отправной точкой: ");
+            printf("Выберите порядковый номер списка, который будет являться отправной точкой (-1 - вернуться в меню): ");
             scanf("%d", &list_id);
+            if (list_id == -1)
+                return;
             if (list_id > head_list->count) {
                 puts("Неверный порядковый номер!");
                 read_key();
@@ -129,8 +131,10 @@ void lab_8_add_element_to_the_list(struct ddlist* head_list)
     for (;;) {
         printf("\033[2J\033[H");
         lab_8_print_list(head_list);
-        printf("Выберите порядковый номер списка, в который добавим элемент: ");
+        printf("Выберите порядковый номер списка, в который добавим элемент (-1 - вернуться в меню): ");
         scanf("%d", &list_id);
+        if (list_id == -1)
+            return;
         if (list_id > head_list->count - 1) {
             puts("Неверный порядковый номер!");
             read_key();
@@ -199,6 +203,7 @@ void lab_8_add_element_to_the_list(struct ddlist* head_list)
 
 void lab_8_delete_element(struct ddlist* head_list)
 {
+    int opt_i;
     int* index = (int*)malloc(sizeof(int) * 2);
     for (;;) {
         printf("\033[2J\033[H");
@@ -207,6 +212,10 @@ void lab_8_delete_element(struct ddlist* head_list)
         int* query = (int*)malloc(sizeof(int));
         scanf("%d", query);
         index = lab_8_search_for_element(head_list, query);
+        printf("Вернуться в меню (1 - да, 0 (или любая другая цифра) - нет): ");
+        scanf("%d", &opt_i);
+        if (opt_i == 1)
+            return;
         if (index[0] != -1) {
             break;
         }
@@ -223,8 +232,10 @@ void lab_8_delete_list(struct ddlist* head_list)
     for (;;) {
         printf("\033[2J\033[H");
         lab_8_print_list(head_list);
-        printf("Выберите порядковый номер списка, который хотите удалить: ");
+        printf("Выберите порядковый номер списка, который хотите удалить (-1 - вернуться в меню): ");
         scanf("%d", &list_id);
+        if (list_id == -1)
+            return;
         if (list_id > head_list->count - 1) {
             puts("Неверный порядковый номер списка! Введите заново!");
             read_key();
