@@ -63,11 +63,57 @@ int* lab_8_search_for_element(struct ddlist* li, int* query)
 
 void lab_8_add_new_list(struct ddlist* head_list)
 {
+    int list_id, insert_after, opt_i;
     printf("\033[2J\033[H");
     struct ddlist* new_list = new_ddlist();
     struct ddlist_node* new_element = new_ddlist_node((void*)new_list, NULL, NULL);
-    ddlist_push(head_list, new_element);
-    printf("Добавлен новый %d список!\n", head_list->count);
+    if (ddlist_is_empty(head_list)) {
+        ddlist_push(head_list, new_element);
+    } else {
+        for (;;) {
+            printf("\033[2J\033[H");
+            lab_8_print_list(head_list);
+            printf("Выберите порядковый номер списка, который будет являться отправной точкой: ");
+            scanf("%d", &list_id);
+            if (list_id > head_list->count) {
+                puts("Неверный порядковый номер!");
+                read_key();
+            } else {
+                break;
+            }
+        }
+        for (;;) {
+            insert_after = -1;
+            printf("\033[2J\033[H");
+            puts("Выберите, с какой стороны добавить новый список:");
+            puts("\t1. Вставить список до");
+            puts("\t2. Вставить список после");
+            printf("Выберите предпочитаемую опцию: ");
+            scanf("%d", &opt_i);
+            switch (opt_i) {
+            case 1:
+                insert_after = 0;
+                break;
+            case 2:
+                insert_after = 1;
+                break;
+            default:
+                puts("Выбрана неверная опция!");
+                read_key();
+                break;
+            }
+            if (insert_after == 1 || insert_after == 0) {
+                if (insert_after) {
+                    ddlist_insert(head_list, new_element, list_id + 1);
+                    break;
+                } else {
+                    ddlist_insert(head_list, new_element, list_id);
+                    break;
+                }
+            }
+        }
+    }
+    printf("Добавлен новый список!\n");
 }
 
 void lab_8_add_element_to_the_list(struct ddlist* head_list)
