@@ -113,7 +113,7 @@ void lab_8_add_new_list(struct ddlist* head_list)
             }
         }
     }
-    printf("Добавлен новый список!\n");
+    printf("Добавлен новый пустой список!\n");
 }
 
 void lab_8_add_element_to_the_list(struct ddlist* head_list)
