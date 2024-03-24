@@ -18,7 +18,10 @@
         "saod_lab_1.h": "c",
         "saod_lab_3_defs.h": "c",
         "dqueue.h": "c",
-        "saod_lab_6.h": "c"
+        "saod_lab_6.h": "c",
+        "saod_lab_8.h": "c",
+        "ddlist.h": "c"
     },
-    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "makefile.makefilePath": "build"
 }
