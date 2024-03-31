@@ -1,20 +1,6 @@
 #ifndef DDLIST_H
 #define DDLIST_H
 
-#include <stddef.h>
-#include <stdlib.h>
-
-struct ddlist_node {
-    void* data;
-    struct ddlist_node* prev;
-    struct ddlist_node* next;
-};
-
-struct ddlist {
-    struct ddlist_node* first;
-    int count;
-};
-
 struct ddlist* new_ddlist();
 
 struct ddlist_node* new_ddlist_node(void* data, struct ddlist_node* prev, struct ddlist_node* next);
