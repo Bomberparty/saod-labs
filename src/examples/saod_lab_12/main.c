@@ -1,184 +1,271 @@
+#include <math.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
-struct bstree_node {
+struct tree_node {
     int key;
     int count;
-    struct bstree_node* left;
-    struct bstree_node* right;
+    struct tree_node* left;
+    struct tree_node* right;
 };
 
-struct bstree_node* new_bstree_node(int key)
+struct tree {
+    struct tree_node* root;
+};
+
+struct tree* new_tree()
 {
-    struct bstree_node* node = (struct bstree_node*)malloc(sizeof(struct bstree_node));
+    struct tree* t = (struct tree*)malloc(sizeof(struct tree));
+    t->root = NULL;
+    return t;
+}
+
+struct tree_node* new_tree_node(int key)
+{
+    struct tree_node* node = (struct tree_node*)malloc(sizeof(struct tree_node));
     node->key = key;
     node->count = 1;
     node->left = NULL;
     node->right = NULL;
     return node;
-};
-
-void read_key()
-{
-    puts("Нажмите клавишу Enter, чтобы продолжить...");
-    getchar();
-    getchar();
 }
 
-void bstree_insert(struct bstree_node** root, int key)
+int is_empty(struct tree* t)
 {
-    if (*root == NULL) {
-        *root = new_bstree_node(key);
+    return t->root == NULL;
+}
+
+void tree_insert_recursive(struct tree* t, struct tree_node* node, int key)
+{
+    if (t->root == NULL) {
+        t->root = new_tree_node(key);
         return;
     }
-
-    if (key < (*root)->key)
-        bstree_insert(&(*root)->left, key);
-    else if (key > (*root)->key)
-        bstree_insert(&(*root)->right, key);
-    else
-        (*root)->count++;
-}
-
-struct bstree_node* bstree_search(struct bstree_node* root, int key)
-{
-    if (root == NULL || root->key == key)
-        return root;
-
-    if (key < root->key)
-        return bstree_search(root->left, key);
-    else
-        return bstree_search(root->right, key);
-}
-
-void bstree_inorder(struct bstree_node* root)
-{
-    if (root != NULL) {
-        bstree_inorder(root->left);
-        printf("%d (%d) ", root->key, root->count);
-        bstree_inorder(root->right);
-    }
-}
-
-void bstree_reverse_inorder(struct bstree_node* root)
-{
-    if (root != NULL) {
-        bstree_reverse_inorder(root->right);
-        printf("%d\n", root->key);
-        bstree_reverse_inorder(root->left);
-    }
-}
-
-struct bstree_node* bstree_minimum(struct bstree_node* root)
-{
-    struct bstree_node* current = root;
-    while (current && current->left != NULL)
-        current = current->left;
-    return current;
-}
-
-struct bstree_node* bstree_delete(struct bstree_node* root, int key)
-{
-    if (root == NULL)
-        return root;
-
-    if (key < root->key)
-        root->left = bstree_delete(root->left, key);
-    else if (key > root->key)
-        root->right = bstree_delete(root->right, key);
-    else {
-        if (root->left == NULL) {
-            struct bstree_node* temp = root->right;
-            free(root);
-            return temp;
-        } else if (root->right == NULL) {
-            struct bstree_node* temp = root->left;
-            free(root);
-            return temp;
+    if (node == NULL)
+        node = t->root;
+    if (node->key == key)
+        node->count++;
+    else if (node->key > key) {
+        if (node->left == NULL) {
+            node->left = new_tree_node(key);
+        } else {
+            tree_insert_recursive(t, node->left, key);
         }
-
-        struct bstree_node* temp = bstree_minimum(root->right);
-        root->key = temp->key;
-        root->count = temp->count;
-        root->right = bstree_delete(root->right, temp->key);
+    } else {
+        if (node->right == NULL) {
+            node->right = new_tree_node(key);
+        } else {
+            tree_insert_recursive(t, node->right, key);
+        }
     }
-    return root;
 }
 
-void bstree_dialog_options()
+void tree_insert(struct tree* t, int key)
 {
-    puts("Список доступных опций: ");
-    puts("\t1. Вывод текущего состояния дерева");
-    puts("\t2. Поиск элемента в дереве");
-    puts("\t3. Добавление нового элемента в дерево");
-    puts("\t4. Вывод дерева в наглядном виде");
-    puts("\t5. Вывод элементов дерева в одну строку");
-    puts("\t6. Удаление элемента из дерева");
+    if (t->root == NULL) {
+        t->root = new_tree_node(key);
+        return;
+    }
+    struct tree_node* current = t->root;
+    struct tree_node* parent = current;
+    while (current != NULL) {
+        if (key < current->key) {
+            parent = current;
+            current = current->left;
+        } else if (key > current->key) {
+            parent = current;
+            current = current->right;
+        } else {
+            current->count++;
+            return;
+        }
+    }
+    current = new_tree_node(key);
+    if (key < parent->key) {
+        parent->left = current;
+    } else {
+        parent->right = current;
+    }
 }
 
-void bstree_dialog_mainloop()
+struct tree_node* tree_search(struct tree* t, int key)
 {
-    int opt_i, key;
-    struct bstree_node* root = NULL;
+    struct tree_node* node = t->root;
+    while (node != NULL) {
+        if (key < node->key)
+            node = node->left;
+        else if (key > node->key)
+            node = node->right;
+        else
+            return node;
+    }
+    return NULL;
+}
 
+struct tree_node* tree_node_remove(struct tree* t, struct tree_node* node, int key)
+{
+    if (node == NULL)
+        return NULL;
+    if (key < node->key)
+        node->left = tree_node_remove(t, node->left, key);
+    else if (key > node->key)
+        node->right = tree_node_remove(t, node->right, key);
+    else {
+        if (node->left == NULL && node->right == NULL) {
+            free(node);
+            return NULL;
+        } else if (node->left == NULL) {
+            struct tree_node* temp = node->right;
+            free(node);
+            return temp;
+        } else if (node->right == NULL) {
+            struct tree_node* temp = node->left;
+            free(node);
+            return temp;
+        } else {
+            struct tree_node* temp = node->right;
+            while (temp->left != NULL)
+                temp = temp->left;
+            node->key = temp->key;
+            node->count = temp->count;
+            node->right = tree_node_remove(t, node->right, temp->key);
+        }
+    }
+    return node;
+}
+
+void tree_remove(struct tree* t, int key)
+{
+    t->root = tree_node_remove(t, t->root, key);
+}
+
+void print_tree_dialog_options()
+{
+    puts("Выберите опцию:");
+    puts("\t1. Добавить элемент в дерево");
+    puts("\t2. Удалить элемент из дерева");
+    puts("\t3. Найти элемент в дереве");
+    puts("\t4. Вывести дерево в наглядном виде");
+    puts("\t5. Вывести элементы в порядке возрастания ключей");
+    puts("\t6. Выход");
+}
+
+void print_tree_symmetric(struct tree_node* node)
+{
+    if (node == NULL) {
+        return;
+    }
+    if (node->right != NULL)
+        print_tree_symmetric(node->right);
+    printf("%d (%d) ", node->key, node->count);
+    if (node->left != NULL)
+        print_tree_symmetric(node->left);
+}
+
+void print_tree_reverse_symmetric(struct tree_node* node, int level)
+{
+    if (node->left != NULL)
+        print_tree_reverse_symmetric(node->left, level + 1);
+    for (int i = 0; i < level; i++)
+        printf("\t");
+    printf("%d\n", node->key);
+    if (node->right != NULL)
+        print_tree_reverse_symmetric(node->right, level + 1);
+}
+
+void gen_elements(struct tree* t)
+{
+    int el_count;
+    printf("Какое количество элементов вы хотите сгенерировать: ");
+    scanf("%d", &el_count);
+    for (int _ = 0; _ < el_count; _++) {
+        tree_insert(t, rand() % 99);
+    }
+}
+
+void dialog_add_element(struct tree* t)
+{
+    int key, choice;
+    printf("Введите ключ элемента для добавления: ");
+    scanf("%d", &key);
+    printf("Выберите способ добавления:\n");
+    printf("\t1. Добавление с рекурсией\n");
+    printf("\t2. Добавление без рекурсии\n");
+    printf("Выберите опцию: ");
+    scanf("%d", &choice);
+    switch (choice) {
+    case 1:
+        tree_insert_recursive(t, NULL, key);
+        break;
+    case 2:
+        tree_insert(t, key);
+        break;
+    default:
+        printf("Выбрана неверная опция!\n");
+        break;
+    }
+    printf("Элемент %d добавлен в дерево\n", key);
+}
+
+void dialog_remove_element(struct tree* t)
+{
+    int key;
+    printf("Введите ключ элемента для удаления: ");
+    scanf("%d", &key);
+    tree_remove(t, key);
+    printf("Элемент с ключом %d удален из дерева\n", key);
+}
+
+void dialog_search_element(struct tree* t)
+{
+    int key;
+    printf("Введите ключ элемента для поиска: ");
+    scanf("%d", &key);
+    struct tree_node* result = tree_search(t, key);
+    if (result != NULL)
+        printf("Элемент %d найден, число повторений: %d\n", result->key, result->count);
+    else
+        printf("Элемент не найден\n");
+}
+
+void dialog_mainloop()
+{
+    int choice;
+    struct tree* t = new_tree();
     for (;;) {
-        printf("\033[2J\033[H");
-        bstree_dialog_options();
-        printf("Выберите предпочитаемую опцию: ");
-        scanf("%d", &opt_i);
-
-        switch (opt_i) {
+        srand(time(NULL));
+        print_tree_dialog_options();
+        printf("Выберите опцию: ");
+        scanf("%d", &choice);
+        switch (choice) {
         case 1:
-            printf("\033[2J\033[H");
-            if (root == NULL)
-                puts("Дерево пусто!");
-            else
-                puts("Дерево не пусто.");
-            read_key();
+            dialog_add_element(t);
             break;
         case 2:
-            printf("\033[2J\033[H");
-            printf("Введите ключ для поиска: ");
-            scanf("%d", &key);
-            struct bstree_node* found = bstree_search(root, key);
-            if (found)
-                printf("Элемент с ключом %d найден, счетчик: %d\n", found->key, found->count);
-            else
-                printf("Элемент с ключом %d не найден\n", key);
-            read_key();
+            dialog_remove_element(t);
             break;
         case 3:
-            printf("\033[2J\033[H");
-            printf("Введите ключ для добавления: ");
-            scanf("%d", &key);
-            bstree_insert(&root, key);
-            printf("Элемент с ключом %d добавлен\n", key);
-            read_key();
+            dialog_search_element(t);
             break;
         case 4:
-            printf("\033[2J\033[H");
-            puts("Дерево в наглядном виде:");
-            bstree_reverse_inorder(root);
-            read_key();
+            printf("Дерево в наглядном виде:\n");
+            print_tree_reverse_symmetric(t->root, 0);
+            printf("\n");
             break;
         case 5:
-            printf("\033[2J\033[H");
-            puts("Элементы дерева в одну строку:");
-            bstree_inorder(root);
-            putchar('\n');
-            read_key();
+            printf("Элементы в порядке возрастания ключей:\n");
+            print_tree_symmetric(t->root);
+            printf("\n");
             break;
         case 6:
-            printf("\033[2J\033[H");
-            printf("Введите ключ для удаления: ");
-            scanf("%d", &key);
-            root = bstree_delete(root, key);
-            printf("Элемент с ключом %d удален\n", key);
-            read_key();
+            t = new_tree();
+            gen_elements(t);
+            printf("\n");
             break;
         default:
-            puts("Выбрана неверная опция!");
-            read_key();
+            printf("Неверный выбор, попробуйте снова\n");
             break;
         }
     }
@@ -186,6 +273,6 @@ void bstree_dialog_mainloop()
 
 int main()
 {
-    bstree_dialog_mainloop();
+    dialog_mainloop();
     return 0;
 }

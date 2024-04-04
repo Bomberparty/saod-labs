@@ -11,7 +11,7 @@ def cut_pdf(start_page, stop_page):
         writer = PyPDF2.PdfWriter()
 
         # Определяем диапазон страниц для извлечения (в данном примере с 1 по 3 страницу)
-        pages_to_extract = [i for i in range(start_page, stop_page + 1)]
+        pages_to_extract = [i for i in range(start_page, stop_page)]
 
         # Перебираем страницы из выбранного диапазона
         for page_num in pages_to_extract:

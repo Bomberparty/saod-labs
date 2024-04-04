@@ -240,6 +240,7 @@ void ddlist_dialog_remove_element(struct ddlist* li)
         return;
     }
     free(ddlist_remove(li, index));
+    free(element);
 }
 
 void ddlist_dialog_search_for_element(struct ddlist* li)
