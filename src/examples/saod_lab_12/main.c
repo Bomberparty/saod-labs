@@ -149,7 +149,7 @@ void print_tree_dialog_options()
     puts("\t3. Найти элемент в дереве");
     puts("\t4. Вывести дерево в наглядном виде");
     puts("\t5. Вывести элементы в порядке возрастания ключей");
-    puts("\t6. Выход");
+    puts("\t6. Генерация новго списка со случайными значениями");
 }
 
 void print_tree_symmetric(struct tree_node* node)

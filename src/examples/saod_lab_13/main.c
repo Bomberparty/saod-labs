@@ -137,35 +137,58 @@ void tree_dialog_options()
     puts("\t5. Exit");
 }
 
-void tree_dialog_mainloop()
+void dialog_add_child_node()
 {
-    int opt, parent_value, child_value;
+    int parent_value, child_value;
+    printf("Enter parent node value: ");
+    scanf("%d", &parent_value);
+    printf("Enter new child node value: ");
+    scanf("%d", &child_value);
+    struct tree_node* parent_node = find_node(parent_value);
+    if (parent_node != NULL)
+        add_child(parent_node, child_value);
+    else
+        printf("Parent node %d not found\n", parent_value);
+}
+
+void dialog_remove_value()
+{
+    int child_value;
+    printf("Enter node value to remove: ");
+    scanf("%d", &child_value);
+    remove_node(child_value);
+}
+
+void dialog_find_value()
+{
+    int child_value;
+    printf("Enter node value to find: ");
+    scanf("%d", &child_value);
+    struct tree_node* found = find_node(child_value);
+    if (found != NULL)
+        printf("Node %d found\n", found->value);
+    else
+        printf("Node %d not found\n", child_value);
+}
+
+void dialog_mainloop()
+{
+    int opt;
 
     for (;;) {
         printf("\033[2J\033[H");
         tree_dialog_options();
         printf("Choose an option: ");
         scanf("%d", &opt);
-
         switch (opt) {
         case 1:
             printf("\033[2J\033[H");
-            printf("Enter parent node value: ");
-            scanf("%d", &parent_value);
-            printf("Enter new child node value: ");
-            scanf("%d", &child_value);
-            struct tree_node* parent_node = find_node(parent_value);
-            if (parent_node != NULL)
-                add_child(parent_node, child_value);
-            else
-                printf("Parent node %d not found\n", parent_value);
+            dialog_add_child_node();
             read_key();
             break;
         case 2:
             printf("\033[2J\033[H");
-            printf("Enter node value to remove: ");
-            scanf("%d", &child_value);
-            remove_node(child_value);
+            dialog_remove_value();
             break;
         case 3:
             printf("\033[2J\033[H");
@@ -174,13 +197,7 @@ void tree_dialog_mainloop()
             break;
         case 4:
             printf("\033[2J\033[H");
-            printf("Enter node value to find: ");
-            scanf("%d", &child_value);
-            struct tree_node* found = find_node(child_value);
-            if (found != NULL)
-                printf("Node %d found\n", found->value);
-            else
-                printf("Node %d not found\n", child_value);
+            dialog_find_value();
             read_key();
             break;
         case 5:
@@ -190,15 +207,12 @@ void tree_dialog_mainloop()
             puts("Invalid option!");
             break;
         }
-        printf("\nPress Enter to continue...");
-        while (getchar() != '\n')
-            ;
     }
 }
 
 int main()
 {
     root = new_tree_node(1);
-    tree_dialog_mainloop();
+    dialog_mainloop();
     return 0;
 }
