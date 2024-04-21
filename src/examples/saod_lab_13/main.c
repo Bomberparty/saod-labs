@@ -8,49 +8,60 @@ void read_key()
     getchar();
 }
 
-struct tree_node {
+struct tree_node
+{
     int value;
-    struct tree_node* next_parent;
-    struct tree_node* next_child;
+    struct tree_node *next_parent;
+    struct tree_node *next_child;
 };
 
-struct tree_node* new_tree_node(int value)
+struct tree_node *new_tree_node(int value)
 {
-    struct tree_node* node = (struct tree_node*)malloc(sizeof(struct tree_node));
+    struct tree_node *node = (struct tree_node *)malloc(sizeof(struct tree_node));
     node->value = value;
     node->next_parent = NULL;
     node->next_child = NULL;
     return node;
 }
 
-struct tree_node* root = NULL;
+struct tree_node *root = NULL;
 
-void add_child(struct tree_node* parent, int child_value)
+void add_child(struct tree_node *parent, int child_value)
 {
-    struct tree_node* child = new_tree_node(child_value);
+    struct tree_node *child = new_tree_node(child_value);
 
-    if (parent->next_child == NULL) {
+    if (parent->next_child == NULL)
+    {
         parent->next_child = child;
-    } else {
-        struct tree_node* last_child = parent->next_child;
+    }
+    else
+    {
+        struct tree_node *last_child = parent->next_child;
         while (last_child->next_child != NULL)
             last_child = last_child->next_child;
         last_child->next_child = child;
     }
 
     if (root == NULL)
+    {
         root = child;
-    else {
-        struct tree_node* existing_child = root;
-        while (existing_child != NULL) {
+    }
+    else
+    {
+        struct tree_node *existing_child = root;
+        while (existing_child != NULL)
+        {
             if (existing_child->value == child_value)
                 break;
             existing_child = existing_child->next_parent;
         }
-        if (existing_child == NULL) {
+        if (existing_child == NULL)
+        {
             child->next_parent = root;
             root = child;
-        } else {
+        }
+        else
+        {
             child->next_parent = existing_child;
         }
     }
@@ -58,22 +69,26 @@ void add_child(struct tree_node* parent, int child_value)
 
 void remove_node(int value)
 {
-    struct tree_node* node = root;
-    struct tree_node* prev_parent = NULL;
-    struct tree_node* prev_child = NULL;
+    struct tree_node *node = root;
+    struct tree_node *prev_parent = NULL;
+    struct tree_node *prev_child = NULL;
 
-    while (node != NULL) {
-        if (node->value == value) {
+    while (node != NULL)
+    {
+        if (node->value == value)
+        {
             if (prev_parent == NULL)
                 root = node->next_parent;
             else
                 prev_parent->next_parent = node->next_parent;
 
-            struct tree_node* child = node->next_child;
-            while (child != NULL) {
-                struct tree_node* next_child = child->next_child;
-                struct tree_node* parent_node = root;
-                while (parent_node != NULL) {
+            struct tree_node *child = node->next_child;
+            while (child != NULL)
+            {
+                struct tree_node *next_child = child->next_child;
+                struct tree_node *parent_node = root;
+                while (parent_node != NULL)
+                {
                     if (parent_node->next_child == child)
                         break;
                     parent_node = parent_node->next_parent;
@@ -103,11 +118,13 @@ void remove_node(int value)
 
 void print_tree()
 {
-    struct tree_node* parent = root;
-    while (parent != NULL) {
+    struct tree_node *parent = root;
+    while (parent != NULL)
+    {
         printf("%d: ", parent->value);
-        struct tree_node* child = parent->next_child;
-        while (child != NULL) {
+        struct tree_node *child = parent->next_child;
+        while (child != NULL)
+        {
             printf("%d ", child->value);
             child = child->next_child;
         }
@@ -116,10 +133,11 @@ void print_tree()
     }
 }
 
-struct tree_node* find_node(int value)
+struct tree_node *find_node(int value)
 {
-    struct tree_node* node = root;
-    while (node != NULL) {
+    struct tree_node *node = root;
+    while (node != NULL)
+    {
         if (node->value == value)
             return node;
         node = node->next_parent;
@@ -144,7 +162,7 @@ void dialog_add_child_node()
     scanf("%d", &parent_value);
     printf("Enter new child node value: ");
     scanf("%d", &child_value);
-    struct tree_node* parent_node = find_node(parent_value);
+    struct tree_node *parent_node = find_node(parent_value);
     if (parent_node != NULL)
         add_child(parent_node, child_value);
     else
@@ -164,7 +182,7 @@ void dialog_find_value()
     int child_value;
     printf("Enter node value to find: ");
     scanf("%d", &child_value);
-    struct tree_node* found = find_node(child_value);
+    struct tree_node *found = find_node(child_value);
     if (found != NULL)
         printf("Node %d found\n", found->value);
     else
@@ -175,12 +193,14 @@ void dialog_mainloop()
 {
     int opt;
 
-    for (;;) {
+    for (;;)
+    {
         printf("\033[2J\033[H");
         tree_dialog_options();
         printf("Choose an option: ");
         scanf("%d", &opt);
-        switch (opt) {
+        switch (opt)
+        {
         case 1:
             printf("\033[2J\033[H");
             dialog_add_child_node();
