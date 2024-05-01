@@ -10,32 +10,6 @@ struct node {
 
 struct node* tree = NULL;
 
-int right_input()
-{
-    int result;
-    char buffer[100];
-    if (fgets(buffer, sizeof(buffer), stdin) != NULL) {
-        if (sscanf(buffer, "%d", &result) == 1) {
-            return result;
-        }
-    }
-    printf("Ошибка!\n");
-    while (getchar() != '\n')
-        ; // Очистка входного буфера
-    return right_input();
-}
-
-int get_users_choice()
-{
-    int result;
-    do {
-        result = right_input();
-        if (result != 1 && result != 2)
-            printf("Ошибка! Попробуйте снова: ");
-    } while (result != 1 && result != 2);
-    return result;
-}
-
 struct node* search(struct node* tree, int index_to_find)
 {
     if (tree->index == index_to_find)
@@ -116,12 +90,13 @@ void create_tree()
 {
     tree = malloc(sizeof(struct node));
 
-    printf("Введите, пожалуйста, количество вершин: \n");
-    int count = right_input();
+    printf("Введите, пожалуйста, количество вершин: ");
+    int count;
+    scanf("%d", &count);
 
     while (count <= 0) {
         printf("Количество вершин не может быть неположительным! Попробуйте снова: \n");
-        count = right_input();
+        scanf("%d", &count);
     }
 
     create(tree, count);
@@ -129,8 +104,9 @@ void create_tree()
 
 void find_node(struct node* tree)
 {
-    printf("Введите, пожалуйста, индекс искомой вершины: \n");
-    int index_to_find = right_input();
+    printf("Введите, пожалуйста, индекс искомой вершины: ");
+    int index_to_find;
+    scanf("%d", &index_to_find);
 
     struct node* result = search(tree, index_to_find);
     if (result == NULL)
@@ -148,7 +124,9 @@ void add_node(struct node** tree)
     } else {
         if (tree != NULL) {
             printf("Введите индекс искомой вершины: ");
-            int index_to_find = right_input();
+            int index_to_find;
+            ;
+            scanf("%d", &index_to_find);
 
             struct node* found_node = search(*tree, index_to_find);
             if (found_node == NULL) {
@@ -156,10 +134,11 @@ void add_node(struct node** tree)
                 return;
             } else {
                 if (found_node->left == NULL && found_node->right == NULL) {
-                    printf("Выберите, пожалуйста, необходимое действие:\n");
-                    printf("1. Добавить в левое связующее поле. \n");
-                    printf("2. Добавить в правое связующее поле. \n");
-                    int choice = get_users_choice();
+                    printf("\t1. Добавить в левое связующее поле. \n");
+                    printf("\t2. Добавить в правое связующее поле. \n");
+                    printf("Выберите, пожалуйста, необходимое действие: ");
+                    int choice;
+                    scanf("%d", &choice);
 
                     if (choice == 1) {
                         found_node->right = malloc(sizeof(struct node));
@@ -183,7 +162,8 @@ void add_node(struct node** tree)
     }
 
     printf("Введите индекс созданной вершины: ");
-    int _index = right_input();
+    int _index;
+    scanf("%d", &_index);
     temp->index = _index;
     printf("%d добавлено!\n", _index);
 }
@@ -192,26 +172,24 @@ int main()
 {
     tree = NULL;
 
-    int menu_point;
+    int answ;
 
     do {
-        system("clear"); // Очистка терминала на Linux
+        printf("\033[2J\033[H");
+        printf("Выберите опцию: \n");
+        printf("\t1. Создать дерево\n");
+        printf("\t2. Добавить вершину\n");
+        printf("\t3. Поиск\n");
+        printf("\t4. Обход в прямом направлении\n");
+        printf("\t5. Обход в симметричном направлении\n");
+        printf("\t6. Обход в обратно-симметричном направлении\n");
+        printf("\t7. Удалить дерево\n");
+        printf("Выберите предпочитаемую опцию: ");
+        scanf("%d", &answ);
 
-        printf("1. Создать дерево\n");
-        printf("2. Добавить вершину\n");
-        printf("3. Поиск\n");
-        printf("4. Обход в прямом направлении\n");
-        printf("5. Обход в симметричном направлении\n");
-        printf("6. Обход в обратно-симметричном направлении\n");
-        printf("7. Удалить дерево\n");
-        printf("0. Выход\n");
-        menu_point = right_input();
+        printf("\033[2J\033[H");
 
-        system("clear"); // Очистка терминала на Linux
-
-        switch (menu_point) {
-        case 0:
-            return 0;
+        switch (answ) {
         case 1:
             if (tree != NULL)
                 delete_tree(tree);
@@ -247,17 +225,21 @@ int main()
         case 7:
             if (tree != NULL) {
                 delete_tree(tree);
-                tree = NULL;
+                printf("Дерево успешно удалено! \n");
             } else
                 printf("Дерево не создано!\n");
             break;
         default:
-            printf("Ошибка\n");
+            printf("Неверный ввод!\n");
+            puts("Нажмите Enter, чтобы продолжить...");
+            getchar();
+            getchar();
         }
 
         puts("Нажмите Enter, чтобы продолжить...");
         getchar();
-    } while (menu_point != 0);
+        getchar();
+    } while (answ != 0);
 
     return 0;
 }

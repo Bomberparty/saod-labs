@@ -9,29 +9,13 @@ struct tree_node {
     int node_index;
 };
 
-void lab_9_print_options()
+void lab_9_dialog_options()
 {
     puts("Список доступных опций:");
     puts("\t1. Создать дерево.");
     puts("\t2. Произвести обход в прямом направлении.");
     puts("\t3. Произвести обход в симметричном направлении.");
     puts("\t4. Произвести обход в обратно-симметричном направлении.");
-}
-
-int right_input()
-{
-    int result;
-    printf("Выберите предпочитаемую опцию: ");
-    if (scanf("%d", &result) != 1) {
-        while (getchar() != '\n')
-            ;
-        printf("Ошибка!\n");
-        printf("Нажмите Enter для продолжения...");
-        getchar();
-        printf("Попробуйте заново: ");
-        return right_input();
-    }
-    return result;
 }
 
 void create_node(struct tree_node* tree_node, int count)
@@ -52,39 +36,39 @@ void create_node(struct tree_node* tree_node, int count)
     }
 }
 
-void show_straight(struct tree_node* tree, int level)
+void direct_traversal(struct tree_node* tree, int level)
 {
     for (int i = 0; i < level; i++)
         printf("\t");
     printf("%d\n", tree->node_index);
     if (tree->left_node != NULL)
-        show_straight(tree->left_node, level + 1);
+        direct_traversal(tree->left_node, level + 1);
     if (tree->right_node != NULL)
-        show_straight(tree->right_node, level + 1);
+        direct_traversal(tree->right_node, level + 1);
 }
 
-void show_symmetric(struct tree_node* tree, int level)
+void symmetric_traversal(struct tree_node* tree, int level)
 {
     if (tree->left_node != NULL)
-        show_symmetric(tree->left_node, level + 1);
+        symmetric_traversal(tree->left_node, level + 1);
     for (int i = 0; i < level; i++)
         printf("\t");
     printf("%d\n", tree->node_index);
     if (tree->right_node != NULL)
-        show_symmetric(tree->right_node, level + 1);
+        symmetric_traversal(tree->right_node, level + 1);
 }
 
-void show_reverse_symmetric(struct tree_node* tree, int level)
+void reverse_symmetric_traversal(struct tree_node* tree, int level)
 {
     if (tree->right_node != NULL)
-        show_reverse_symmetric(tree->right_node, level + 1);
+        reverse_symmetric_traversal(tree->right_node, level + 1);
 
     for (int i = 0; i < level; i++)
         printf("\t");
     printf("%d\n", tree->node_index);
 
     if (tree->left_node != NULL)
-        show_reverse_symmetric(tree->left_node, level + 1);
+        reverse_symmetric_traversal(tree->left_node, level + 1);
 }
 
 void delete_tree(struct tree_node* tree)
@@ -105,11 +89,12 @@ struct tree_node* create_tree(struct tree_node* tree)
     tree->right_node = NULL;
 
     printf("Введите количество вершин: ");
-    int count = right_input();
+    int count;
+    scanf("%d", &count);
 
     while (count <= 0) {
-        printf("Ошибка ввода: число вершин не может быть отрицательным или равным нулю. Попробуйте снова: ");
-        count = right_input();
+        printf("Ошибка ввода: число вершин не может быть отрицательным или равным нулю.\n Попробуйте снова: ");
+        scanf("%d", &count);
     }
 
     create_node(tree, count);
@@ -124,8 +109,9 @@ int main()
 
     do {
         printf("\033[2J\033[H");
-        lab_9_print_options();
-        ans = right_input();
+        lab_9_dialog_options();
+        printf("Выберите предпочитаемую опцию: ");
+        scanf("%d", &ans);
         printf("\033[2J\033[H");
         switch (ans) {
         case 1:
@@ -135,27 +121,27 @@ int main()
             break;
         case 2:
             if (tree != NULL)
-                show_straight(tree, 0);
+                direct_traversal(tree, 0);
             else
                 printf("Ошибка: сначала необходимо создать дерево.\n");
             break;
         case 3:
             if (tree != NULL)
-                show_symmetric(tree, 0);
+                symmetric_traversal(tree, 0);
             else
                 printf("Ошибка: сначала необходимо создать дерево.\n");
             break;
         case 4:
             if (tree != NULL)
-                show_reverse_symmetric(tree, 0);
+                reverse_symmetric_traversal(tree, 0);
             else
                 printf("Ошибка: сначала необходимо создать дерево.\n");
             break;
         default:
-            printf("Ошибка ввода: выбранной опции не существует.\n");
+            printf("Выбрана неверная опция!\n");
         }
 
-        printf("Нажмите Enter для продолжения...");
+        puts("Нажмите Enter для продолжения...");
         getchar();
         getchar();
     } while (ans != 0);

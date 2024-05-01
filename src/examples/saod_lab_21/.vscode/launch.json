@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,
-      "cwd": "/home/brpxd/projects/.repos/saod-labs/src/examples/saod_lab_15",
-      "program": "/home/brpxd/projects/.repos/saod-labs/src/examples/saod_lab_15/build/Release/outRelease",
+      "cwd": "/home/brpxd/projects/.repos/saod-labs/src/examples/saod_lab_21",
+      "program": "/home/brpxd/projects/.repos/saod-labs/src/examples/saod_lab_21/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
