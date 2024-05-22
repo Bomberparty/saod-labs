@@ -59,10 +59,11 @@ void insertion_sort(my_arr_t* self, int* c, int* s)
         int j = i - 1;
         while (j > -1 && temp < arr[j]) {
             (*c)++;
-            (*s)++;
             arr[j + 1] = arr[j];
+            (*s)++;
             j--;
         }
+        (*s)++;
         arr[j + 1] = temp;
     }
 }

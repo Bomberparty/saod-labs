@@ -1,245 +1,129 @@
-#include <limits.h>
+#include "dialog_tree.h"
+#include "tree.h"
+#include "typedefs.h"
+#include <stdbool.h>
 #include <stdio.h>
-#include <stdlib.h>
 
-struct node {
-    struct node* left;
-    struct node* right;
-    int index;
-};
-
-struct node* tree = NULL;
-
-struct node* search(struct node* tree, int index_to_find)
+void dialog_tree_add_node(struct tree_node** root)
 {
-    if (tree->index == index_to_find)
-        return tree;
+    struct tree_node* old_node;
+    bool is_left;
+    char ans;
+    int data;
 
-    if (tree->left != NULL) {
-        struct node* result = search(tree->left, index_to_find);
-        if (result != NULL)
-            return result;
+    if (*root == NULL) {
+        printf("[ДОБАВЛЕНИЕ|NEW_TREE] Дерево пустое, введите значение корневого элемента: ");
+        scanf("%d", &data);
+        *root = tree_node_create(data);
+        return;
     }
 
-    if (tree->right != NULL) {
-        struct node* result = search(tree->right, index_to_find);
-        if (result != NULL)
-            return result;
+    printf("[ДОБАВЛЕНИЕ] Введите искомый элемент: ");
+    scanf("%d", &data);
+    if (!tree_find(*root, data, &old_node)) {
+        puts("[ДОБАВЛЕНИЕ|ОШИБКА] Элемент не найден");
+        return;
+    }
+    if (old_node->left != NULL && old_node->right != NULL) {
+        puts("[ДОБАВЛЕНИЕ|ОШИБКА] Оба места под потомка уже заняты, попробуйте другой узел дерева!");
+        return;
     }
 
-    return NULL;
-}
-
-void create(struct node* tree, int count)
-{
-    count--;
-    tree->index = 10 + rand() % 89;
-    if (count / 2 + count % 2 > 0) {
-        tree->left = malloc(sizeof(struct node));
-        create(tree->left, count / 2 + count % 2);
-    }
-    if (count / 2 > 0) {
-        tree->right = malloc(sizeof(struct node));
-        create(tree->right, count / 2);
-    }
-}
-
-void show_straight(struct node* tree, int level)
-{
-    for (int i = 0; i < level; i++)
-        printf("\t");
-    printf("%d\n", tree->index);
-    if (tree->left != NULL)
-        show_straight(tree->left, level + 1);
-    if (tree->right != NULL)
-        show_straight(tree->right, level + 1);
-}
-
-void show_symmetric(struct node* tree, int level)
-{
-    if (tree->left != NULL)
-        show_symmetric(tree->left, level + 1);
-    for (int i = 0; i < level; i++)
-        printf("\t");
-    printf("%d\n", tree->index);
-    if (tree->right != NULL)
-        show_symmetric(tree->right, level + 1);
-}
-
-void show_reverse_symmetric(struct node* tree, int level)
-{
-    if (tree->right != NULL)
-        show_reverse_symmetric(tree->right, level + 1);
-    for (int i = 0; i < level; i++)
-        printf("\t");
-    printf("%d\n", tree->index);
-    if (tree->left != NULL)
-        show_reverse_symmetric(tree->left, level + 1);
-}
-
-void delete_tree(struct node* tree)
-{
-    if (tree->left != NULL)
-        delete_tree(tree->left);
-    if (tree->right != NULL)
-        delete_tree(tree->right);
-    free(tree);
-}
-
-void create_tree()
-{
-    tree = malloc(sizeof(struct node));
-
-    printf("Введите, пожалуйста, количество вершин: ");
-    int count;
-    scanf("%d", &count);
-
-    while (count <= 0) {
-        printf("Количество вершин не может быть неположительным! Попробуйте снова: \n");
-        scanf("%d", &count);
-    }
-
-    create(tree, count);
-}
-
-void find_node(struct node* tree)
-{
-    printf("Введите, пожалуйста, индекс искомой вершины: ");
-    int index_to_find;
-    scanf("%d", &index_to_find);
-
-    struct node* result = search(tree, index_to_find);
-    if (result == NULL)
-        printf("%d не найдено!\n", index_to_find);
+    if (old_node->left == NULL && old_node->right == NULL) {
+        printf("[ДОБАВЛЕНИЕ] Добавить элемент в качестве левого потомка (Y/n): ");
+        scanf(" %c", &ans);
+        is_left = true;
+        if (ans == 'n' | ans == 'N')
+            is_left = false;
+    } else if (old_node->left == NULL)
+        is_left = true;
     else
-        printf("%d найдено!\n", index_to_find);
+        is_left = false;
+
+    printf("[ДОБАВЛЕНИЕ] Введите значение нового элемента: ");
+    scanf("%d", &data);
+
+    tree_add_node(old_node, is_left, data);
+    puts("[ДОБАВЛЕНИЕ/УСПЕХ] Элемент добавлен");
 }
 
-void add_node(struct node** tree)
+void dialog_tree_print(struct tree_node** root)
 {
-    struct node* temp = NULL;
-    if (*tree == NULL) {
-        *tree = malloc(sizeof(struct node));
-        temp = *tree;
-    } else {
-        if (tree != NULL) {
-            printf("Введите индекс искомой вершины: ");
-            int index_to_find;
-            ;
-            scanf("%d", &index_to_find);
+    if (*root == NULL)
+        puts("[ВЫВОД/ЗАЧЕМ?] Дерево пусто");
+    puts("");
+    tree_iter_rev_sym_order(*root, 0);
+}
 
-            struct node* found_node = search(*tree, index_to_find);
-            if (found_node == NULL) {
-                printf("Искомая вершина не найдена!\n");
-                return;
-            } else {
-                if (found_node->left == NULL && found_node->right == NULL) {
-                    printf("\t1. Добавить в левое связующее поле. \n");
-                    printf("\t2. Добавить в правое связующее поле. \n");
-                    printf("Выберите, пожалуйста, необходимое действие: ");
-                    int choice;
-                    scanf("%d", &choice);
+void dialog_tree_find(struct tree_node** root)
+{
+    struct tree_node* node;
+    int data;
 
-                    if (choice == 1) {
-                        found_node->right = malloc(sizeof(struct node));
-                        temp = found_node->right;
-                    } else {
-                        found_node->left = malloc(sizeof(struct node));
-                        temp = found_node->left;
-                    }
-                } else if (found_node->left != NULL && found_node->right == NULL) {
-                    found_node->right = malloc(sizeof(struct node));
-                    temp = found_node->right;
-                } else if (found_node->right != NULL && found_node->left == NULL) {
-                    found_node->left = malloc(sizeof(struct node));
-                    temp = found_node->left;
-                } else {
-                    printf("Добавление невозможно: обя связующих поля заняты!\n");
-                    return;
-                }
-            }
-        }
+    if (*root == NULL) {
+        puts("[ПОИСК/ЗАЧЕМ?] Дерево пусто");
+        return;
     }
 
-    printf("Введите индекс созданной вершины: ");
-    int _index;
-    scanf("%d", &_index);
-    temp->index = _index;
-    printf("%d добавлено!\n", _index);
+    printf("[ПОИСК] Введите значение искомого элемента: ");
+    scanf("%d", &data);
+
+    if (tree_find(*root, data, &node))
+        puts("[ПОИСК/УСПЕХ] Элемент найден");
+    else
+        puts("[ПОИСК/НЕУДАЧА] Элемент отсутстввует в дереве!");
+}
+
+void dialog_tree_remove(struct tree_node** root)
+{
+    if (*root == NULL) {
+        puts("[УДАЛЕНИЕ/ЗОЧЕМ] Дерево уже пустое");
+        return;
+    }
+    tree_remove(*root);
+    *root = NULL;
+    puts("[УДАЛЕНИЕ/УСПЕХ] Дерево успешно удалено");
+}
+
+void dialog_tree_start()
+{
+    struct tree_node* root;
+    int ans;
+
+    root = NULL;
+    for (;;) {
+        puts("[ИНФО] Выберите действие:");
+        puts("\t1. Добавить потомка");
+        puts("\t2. Поиск элемента");
+        puts("\t3. Рекурсивный вывод дерева в обратно-симметричном порядке");
+        puts("\t4. Уничтожение дерева");
+
+        printf("[ИНФО|ВЫБОР] Выберите предпочитаемую опцию: ");
+
+        if (scanf("%d", &ans) == EOF)
+            break;
+        if (ans < 1 | ans > 4)
+            puts("Нет такой опции");
+        if (ans == 1)
+            dialog_tree_add_node(&root);
+        if (ans == 2)
+            dialog_tree_find(&root);
+        if (ans == 3)
+            dialog_tree_print(&root);
+        if (ans == 4)
+            dialog_tree_remove(&root);
+        puts("[ИНФО] Нажмите Enter, чтобы продолжить...");
+        getchar();
+        if (getchar() == EOF)
+            break;
+        printf(CONSOLE_CLEAR);
+    }
+
+    puts("Выход");
+    tree_remove(root);
 }
 
 int main()
 {
-    tree = NULL;
-
-    int answ;
-
-    do {
-        printf("\033[2J\033[H");
-        printf("Выберите опцию: \n");
-        printf("\t1. Создать дерево\n");
-        printf("\t2. Добавить вершину\n");
-        printf("\t3. Поиск\n");
-        printf("\t4. Обход в прямом направлении\n");
-        printf("\t5. Обход в симметричном направлении\n");
-        printf("\t6. Обход в обратно-симметричном направлении\n");
-        printf("\t7. Удалить дерево\n");
-        printf("Выберите предпочитаемую опцию: ");
-        scanf("%d", &answ);
-
-        printf("\033[2J\033[H");
-
-        switch (answ) {
-        case 1:
-            if (tree != NULL)
-                delete_tree(tree);
-            create_tree();
-            break;
-        case 2:
-            add_node(&tree);
-            break;
-        case 3:
-            if (tree != NULL)
-                find_node(tree);
-            else
-                printf("Дерево не создано!\n");
-            break;
-        case 4:
-            if (tree != NULL)
-                show_straight(tree, 0);
-            else
-                printf("Дерево не создано!\n");
-            break;
-        case 5:
-            if (tree != NULL)
-                show_symmetric(tree, 0);
-            else
-                printf("Дерево не создано!\n");
-            break;
-        case 6:
-            if (tree != NULL)
-                show_reverse_symmetric(tree, 0);
-            else
-                printf("Дерево не создано!\n");
-            break;
-        case 7:
-            if (tree != NULL) {
-                delete_tree(tree);
-                printf("Дерево успешно удалено! \n");
-            } else
-                printf("Дерево не создано!\n");
-            break;
-        default:
-            printf("Неверный ввод!\n");
-            puts("Нажмите Enter, чтобы продолжить...");
-            getchar();
-            getchar();
-        }
-
-        puts("Нажмите Enter, чтобы продолжить...");
-        getchar();
-        getchar();
-    } while (answ != 0);
-
-    return 0;
+    dialog_tree_start();
 }
