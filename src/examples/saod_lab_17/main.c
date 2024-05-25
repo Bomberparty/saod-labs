@@ -225,8 +225,10 @@ void simple_pocket_sort(my_arr_t* self, int* c, int* s)
     int* arr = self->arr;
     int arr_size = self->arr_size;
     int* pocket = (int*)malloc(sizeof(int) * arr_size);
-    for (int i = 0; i < arr_size; i++)
+    for (int i = 0; i < arr_size; i++) {
         pocket[arr[i]] = arr[i];
+        (*s)++;
+    }
     self->arr = pocket;
     free(arr);
 }
@@ -238,8 +240,10 @@ void pocket_sort_repetition(my_arr_t* self, int* c, int* s)
     my_list_t** pocket = (my_list_t**)malloc(sizeof(my_list_t*) * self->num_of_keys);
     for (int i = 0; i < self->num_of_keys; i++)
         pocket[i] = new_my_list();
-    for (int i = 0; i < arr_size; i++)
+    for (int i = 0; i < arr_size; i++) {
         my_list_append(pocket[arr[i]], new_node(arr[i], NULL));
+        (*s)++;
+    }
     int* new_arr = (int*)malloc(sizeof(int) * arr_size);
     int pock_num = 0;
     for (int i = 0; i < arr_size; i++) {
@@ -247,6 +251,7 @@ void pocket_sort_repetition(my_arr_t* self, int* c, int* s)
             pock_num++;
         mynode_t* rem = my_list_pop_first(pocket[pock_num]);
         new_arr[i] = rem->data;
+        (*s)++;
         free(rem);
     }
     self->arr = new_arr;
@@ -268,6 +273,7 @@ void radix_sort_base_10(my_arr_t* self, int* c, int* s)
             int po_index = ((int)log10(arr[j]) < i) ? 0 : (int)(fmod(arr[j] / pow(10, i), 10));
             my_list_t* lpo = pocket[po_index];
             my_list_append(lpo, new_node(arr[j], NULL));
+            (*s)++;
         }
         int pock_num = 0;
         for (int i = 0; i < arr_size; i++) {
@@ -275,6 +281,7 @@ void radix_sort_base_10(my_arr_t* self, int* c, int* s)
                 pock_num++;
             mynode_t* rem = my_list_pop_first(pocket[pock_num]);
             new_arr[i] = rem->data;
+            (*s)++;
             free(rem);
         }
         self->arr = new_arr;
@@ -341,7 +348,7 @@ my_arr_t* dialog_gen_arr_reps()
     printf("Введите число элементов, которое будет в массиве (n): ");
     scanf("%d", &arr_size);
     for (;;) {
-        printf("Введите количество уникальных элементов (ключей), коотрое будет в массиве (k < n): ");
+        printf("Введите количество уникальных элементов (ключей), которое будет в массиве (k < n): ");
         scanf("%d", &keys);
         if (keys < arr_size) {
             break;
@@ -452,6 +459,8 @@ void dialog_simple_pocket_sort(my_arr_t* self)
     int s = 0;
     simple_pocket_sort(self, &c, &s);
     printf("Массив был отсортирован методом простой карманной сортировки!\n");
+    printf("Количество операций сравнения - %d\n", c);
+    printf("Количество пересылок - %d\n", s);
     read_key();
 }
 
@@ -461,6 +470,8 @@ void dialog_pocket_sort_repetition(my_arr_t* self)
     int s = 0;
     pocket_sort_repetition(self, &c, &s);
     printf("Массив был отсортирован методом карманной сортировки с повторениями!\n");
+    printf("Количество операций сравнения - %d\n", c);
+    printf("Количество пересылок - %d\n", s);
     read_key();
 }
 
@@ -470,6 +481,8 @@ void dialog_radix_sort(my_arr_t* self)
     int s = 0;
     radix_sort_base_10(self, &c, &s);
     printf("Массив был отсортирован методом поразрядной сортировки!\n");
+    printf("Количество операций сравнения - %d\n", c);
+    printf("Количество пересылок - %d\n", s);
     read_key();
 }
 

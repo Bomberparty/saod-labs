@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define ARR_SIZE 10
 
@@ -25,9 +26,9 @@ void delete_simple_ht_t(simple_ht_t* self)
 
 int get_hash(char* key)
 {
-    int i = 0;
     int index = 0;
-    while (key[i] != '\0') {
+    size_t length = strlen(key);
+    for (int i = 0; i <= (int)length; i++) {
         index += (int)key[i];
         i++;
     }
@@ -55,7 +56,7 @@ int simple_ht_t_set(simple_ht_t* self, char* key, char* data)
                 free(temp);
                 plus++;
             }
-            self->arr[get_hash(key)] = data;
+            self->arr[get_hash(key)] = strcpy((char*)malloc(sizeof(char) * (strlen(data) + 1)), data);
             return plus;
         }
     }
@@ -89,12 +90,12 @@ void dialog_gen_ht(simple_ht_t* self)
     self = new_simple_ht_t();
     for (int i = 0; i < ARR_SIZE; i++) {
         for (;;) {
-            char* key;
-            char* val;
+            char* key = (char*)malloc(sizeof(char) * 64);
+            char* val = (char*)malloc(sizeof(char) * 64);
             printf("Введите %d-й ключ: ", i + 1);
-            scanf("%s", key);
+            scanf("%s", &key);
             printf("Введите %d-е значение: ", i + 1);
-            scanf("%s", val);
+            scanf("%s", &val);
             int res = simple_ht_t_set(self, key, val);
             if (res == INDEX_IS_OCCUPIED)
                 printf("Значение с ключом %s уже существует! Введите другой ключ.\n", key);
@@ -127,7 +128,7 @@ void dialog_print_table(simple_ht_t* self)
 void lab_18_dialog_mainloop()
 {
     int ans;
-    simple_ht_t* ht;
+    simple_ht_t* ht = NULL;
     for (;;) {
         printf("\033[2J\033[H");
         lab_18_dialog_options();
@@ -150,5 +151,6 @@ void lab_18_dialog_mainloop()
 
 int main()
 {
+    lab_18_dialog_mainloop();
     return EXIT_SUCCESS;
 }
