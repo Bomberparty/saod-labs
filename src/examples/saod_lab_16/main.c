@@ -77,6 +77,7 @@ void shell_sort(my_arr_t* self, int* c, int* s)
         for (int i = step + 1; i < arr_size; i++) {
             int temp = arr[i];
             int j = i - step;
+            (*s)++;
             while (j > -1 && temp < arr[j]) {
                 (*c)++;
                 arr[j + step] = arr[j];
@@ -84,8 +85,10 @@ void shell_sort(my_arr_t* self, int* c, int* s)
                 j -= step;
             }
             arr[j + step] = temp;
+            (*s)++;
         }
     }
+    (*s) = (*s) / 3;
 }
 
 void quick_sort(my_arr_t* self, int left, int right, int* c, int* s)

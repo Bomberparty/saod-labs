@@ -45,7 +45,7 @@ all:
 # gcc -o 14 src/examples/saod_lab_14/main.c
 	gcc -o 15 src/examples/saod_lab_15/main.c
 	gcc -o 16 src/examples/saod_lab_16/main.c
-	gcc -o 17 src/examples/saod_lab_17/main.c
+	gcc -lmath -o 17 src/examples/saod_lab_17/main.c
 
 
 install:
