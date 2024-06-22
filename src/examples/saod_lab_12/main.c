@@ -170,7 +170,12 @@ void print_tree_symmetric_full(struct tree_node* node, int level)
         print_tree_symmetric_full(node->right, level + 1);
     for (int i = 0; i < level; i++)
         printf("\t");
-    printf("%d\n", node->key);
+    printf("%d", node->key);
+    if (node->left != NULL)
+        printf("(l:%d)", node->left->key);
+    if (node->right != NULL)
+        printf("(r:%d)", node->right->key);
+    printf("\n");
     if (node->left != NULL)
         print_tree_symmetric_full(node->left, level + 1);
 }
@@ -185,7 +190,7 @@ void gen_elements(struct tree* t)
     }
 }
 
-void dialog_add_element(struct tree* t)
+void dialog_add_element(struct tree* t) 
 {
     int key, choice;
     printf("Введите ключ элемента для добавления: ");

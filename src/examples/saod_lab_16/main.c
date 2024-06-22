@@ -145,7 +145,7 @@ void sito_sort(my_arr_t* self, int al, int ar, int* c, int* s)
     arr[i] = x;
 }
 
-void pyram_sort(my_arr_t* self, int* c, int* s)
+void heap_sort(my_arr_t* self, int* c, int* s)
 {
     int* arr = self->arr;
     int arr_size = self->arr_size;
@@ -185,28 +185,37 @@ void print_dialog_options()
     puts("\t8. Сортировка массива методом пирамидальной сортировки");
 }
 
-my_arr_t* dialog_gen_arr()
+my_arr_t* dialog_gen_arr(int size, my_arr_t* arr_cpy)
 {
     int arr_size = 0;
     printf("\033[2J\033[H");
-    printf("Введите число элементов, которое будет в массиве: ");
-    scanf("%d", &arr_size);
+    if (size > 0) {
+        printf("Введите число элементов, которое будет в массиве: ");
+        scanf("%d", &arr_size);
+    } else {
+        arr_size = arr_cpy->arr_size;
+    }
     my_arr_t* new_arr = (my_arr_t*)malloc(sizeof(my_arr_t));
     new_arr->arr = (int*)malloc(sizeof(int) * arr_size);
     new_arr->arr_size = arr_size;
-    new_arr->is_slice_s = 0;
-    for (int i = 0; i < arr_size; i++) {
-        new_arr->arr[i] = i;
+    if (size > 0) {
+        for (int i = 0; i < arr_size; i++) {
+            new_arr->arr[i] = i;
+        }
+        for (int _ = 0; _ < arr_size; _++) {
+            int e1 = rand() % arr_size;
+            int e2 = rand() % arr_size;
+            int temp = new_arr->arr[e1];
+            new_arr->arr[e1] = new_arr->arr[e2];
+            new_arr->arr[e2] = temp;
+        }
+        puts("Массив успешно создан!");
+        read_key();
+    } else {
+        for (int i = 0; i < arr_size; i++) {
+            new_arr->arr[i] = arr_cpy->arr[i];
+        }
     }
-    for (int _ = 0; _ < arr_size; _++) {
-        int e1 = rand() % arr_size;
-        int e2 = rand() % arr_size;
-        int temp = new_arr->arr[e1];
-        new_arr->arr[e1] = new_arr->arr[e2];
-        new_arr->arr[e2] = temp;
-    }
-    puts("Массив успешно создан!");
-    read_key();
     return new_arr;
 }
 
@@ -280,7 +289,7 @@ void dialog_pyram_sort(my_arr_t* self)
 {
     int c = 0;
     int s = 0;
-    pyram_sort(self, &c, &s);
+    heap_sort(self, &c, &s);
     printf("Массив был отсортирован методом пирамидальной сортировки!\n");
     printf("Количество операций сравнения - %d\n", c);
     printf("Количество пересылок - %d\n", s);

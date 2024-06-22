@@ -90,6 +90,7 @@ void bubble_sort(my_arr_t* self, int* c, int* s)
 
 void selection_sort(my_arr_t* self, int* c, int* s)
 {
+
     int* arr = self->arr;
     int arr_size = self->arr_size;
     for (int i = 0; i < arr_size; i++) {
@@ -102,10 +103,12 @@ void selection_sort(my_arr_t* self, int* c, int* s)
                 min_idx = j;
             }
         }
-        int temp = arr[i];
-        (*s)++;
-        arr[i] = arr[min_idx];
-        arr[min_idx] = temp;
+        if (!((min_idx - i) == 1 || (i - min_idx) == 1)) {
+            int temp = arr[i];
+            arr[i] = arr[min_idx];
+            arr[min_idx] = temp;
+            (*s)++;
+        }
     }
 }
 
@@ -200,7 +203,7 @@ void sito_sort(my_arr_t* self, int al, int ar, int* c, int* s)
     arr[i] = x;
 }
 
-void pyram_sort(my_arr_t* self, int* c, int* s)
+void heap_sort(my_arr_t* self, int* c, int* s)
 {
     int* arr = self->arr;
     int arr_size = self->arr_size;
@@ -231,6 +234,21 @@ void simple_pocket_sort(my_arr_t* self, int* c, int* s)
     }
     self->arr = pocket;
     free(arr);
+}
+
+void simple_pocket_sort_wo_extra(my_arr_t* self, int* c, int* s)
+{
+    int* arr = self->arr;
+    int arr_size = self->arr_size;
+    for (int i = 0; i < arr_size; i++) {
+        while (arr[i] != i) {
+            (*c)++;
+            int temp = arr[i];
+            arr[i] = arr[temp];
+            arr[temp] = temp;
+            (*s)++;
+        }
+    }
 }
 
 void pocket_sort_repetition(my_arr_t* self, int* c, int* s)
@@ -310,69 +328,89 @@ void print_dialog_options()
     puts("\t8. Сортировка массива методом пирамидальной сортировки");
     puts("\t9. Генерация массива с повторениями");
     puts("\t10. Сортировка массива методом простой карманной сортировки");
-    puts("\t11. Сортировка массива (пункт 9) методом карманной сортировки с повторениями");
-    puts("\t12. Сортировка массива методом поразрядной сортировки");
+    puts("\t11. Сортировка массива методом простой карманной сортировки без доп. памяти");
+    puts("\t12. Сортировка массива (пункт 9) методом карманной сортировки с повторениями");
+    puts("\t13. Сортировка массива методом поразрядной сортировки");
 }
 
-my_arr_t* dialog_gen_arr()
+my_arr_t* dialog_gen_arr(int size, my_arr_t* arr_cpy)
 {
     int arr_size = 0;
     printf("\033[2J\033[H");
-    printf("Введите число элементов, которое будет в массиве: ");
-    scanf("%d", &arr_size);
+    if (size > 0) {
+        printf("Введите число элементов, которое будет в массиве: ");
+        scanf("%d", &arr_size);
+    } else {
+        arr_size = arr_cpy->arr_size;
+    }
     my_arr_t* new_arr = (my_arr_t*)malloc(sizeof(my_arr_t));
     new_arr->arr = (int*)malloc(sizeof(int) * arr_size);
     new_arr->arr_size = arr_size;
-    new_arr->is_slice_s = 0;
-    new_arr->num_of_keys = arr_size;
-    for (int i = 0; i < arr_size; i++) {
-        new_arr->arr[i] = i;
+    if (size > 0) {
+        for (int i = 0; i < arr_size; i++) {
+            new_arr->arr[i] = i;
+        }
+        for (int _ = 0; _ < arr_size; _++) {
+            int e1 = rand() % arr_size;
+            int e2 = rand() % arr_size;
+            int temp = new_arr->arr[e1];
+            new_arr->arr[e1] = new_arr->arr[e2];
+            new_arr->arr[e2] = temp;
+        }
+        puts("Массив успешно создан!");
+        read_key();
+    } else {
+        for (int i = 0; i < arr_size; i++) {
+            new_arr->arr[i] = arr_cpy->arr[i];
+        }
     }
-    for (int _ = 0; _ < arr_size; _++) {
-        int e1 = rand() % arr_size;
-        int e2 = rand() % arr_size;
-        int temp = new_arr->arr[e1];
-        new_arr->arr[e1] = new_arr->arr[e2];
-        new_arr->arr[e2] = temp;
-    }
-    puts("Массив успешно создан!");
-    read_key();
     return new_arr;
 }
 
-my_arr_t* dialog_gen_arr_reps()
+my_arr_t* dialog_gen_arr_reps(int size, my_arr_t* arr_cpy)
 {
     int arr_size = 0;
     int keys = 0;
-    printf("\033[2J\033[H");
-    printf("Введите число элементов, которое будет в массиве (n): ");
-    scanf("%d", &arr_size);
-    for (;;) {
-        printf("Введите количество уникальных элементов (ключей), которое будет в массиве (k < n): ");
-        scanf("%d", &keys);
-        if (keys < arr_size) {
-            break;
-        } else {
-            puts("Неверный ввод! Попробуйте еще раз!");
+    if (size > 0) {
+        printf("\033[2J\033[H");
+        printf("Введите число элементов, которое будет в массиве (n): ");
+        scanf("%d", &arr_size);
+        for (;;) {
+            printf("Введите количество уникальных элементов, которое будет в массиве (k < n): ");
+            scanf("%d", &keys);
+            if (keys < arr_size) {
+                break;
+            } else {
+                puts("Неверный ввод! Попробуйте еще раз!");
+            }
         }
+    } else {
+        arr_size = arr_cpy->arr_size;
+        keys = arr_cpy->num_of_keys;
     }
     my_arr_t* new_arr = (my_arr_t*)malloc(sizeof(my_arr_t));
     new_arr->arr = (int*)malloc(sizeof(int) * arr_size);
     new_arr->arr_size = arr_size;
     new_arr->is_slice_s = 0;
     new_arr->num_of_keys = keys;
-    for (int i = 0; i < arr_size; i++) {
-        new_arr->arr[i] = i % keys;
+    if (size > 0) {
+        for (int i = 0; i < arr_size; i++) {
+            new_arr->arr[i] = i % keys;
+        }
+        for (int i = 0; i < arr_size; i++) {
+            int e1 = rand() % arr_size;
+            int e2 = rand() % arr_size;
+            int temp = new_arr->arr[e1];
+            new_arr->arr[e1] = new_arr->arr[e2];
+            new_arr->arr[e2] = temp;
+        }
+        puts("Массив успешно создан!");
+        read_key();
+    } else {
+        for (int i = 0; i < arr_cpy->arr_size; i++) {
+            new_arr->arr[i] = arr_cpy->arr[i];
+        }
     }
-    for (int _ = 0; _ < arr_size; _++) {
-        int e1 = rand() % arr_size;
-        int e2 = rand() % arr_size;
-        int temp = new_arr->arr[e1];
-        new_arr->arr[e1] = new_arr->arr[e2];
-        new_arr->arr[e2] = temp;
-    }
-    puts("Массив успешно создан!");
-    read_key();
     return new_arr;
 }
 
@@ -446,7 +484,7 @@ void dialog_pyram_sort(my_arr_t* self)
 {
     int c = 0;
     int s = 0;
-    pyram_sort(self, &c, &s);
+    heap_sort(self, &c, &s);
     printf("Массив был отсортирован методом пирамидальной сортировки!\n");
     printf("Количество операций сравнения - %d\n", c);
     printf("Количество пересылок - %d\n", s);
@@ -459,6 +497,17 @@ void dialog_simple_pocket_sort(my_arr_t* self)
     int s = 0;
     simple_pocket_sort(self, &c, &s);
     printf("Массив был отсортирован методом простой карманной сортировки!\n");
+    printf("Количество операций сравнения - %d\n", c);
+    printf("Количество пересылок - %d\n", s);
+    read_key();
+}
+
+void dialog_simple_pocket_sort_wo_extra(my_arr_t* self)
+{
+    int c = 0;
+    int s = 0;
+    simple_pocket_sort_wo_extra(self, &c, &s);
+    printf("Массив был отсортирован методом простой карманной сортировки без доп. памяти!\n");
     printf("Количество операций сравнения - %d\n", c);
     printf("Количество пересылок - %d\n", s);
     read_key();
@@ -496,50 +545,88 @@ void lab_dialog_mainloop()
         print_dialog_options();
         printf("Выберите опцию: ");
         scanf("%d", &opt_val);
+        my_arr_t* arr_cpy = NULL;
+        my_arr_t* arr_reps = NULL;
         switch (opt_val) {
         case 1:
             if (arr != NULL) {
                 free(arr->arr);
                 free(arr);
             }
-            arr = dialog_gen_arr();
+            arr = dialog_gen_arr(1, NULL);
             break;
         case 2:
             dialog_print_arr(arr);
             break;
         case 3:
+            arr_cpy = dialog_gen_arr(-1, arr);
             dialog_bubble_sort(arr);
             break;
         case 4:
-            dialog_sel_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_sel_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 5:
-            dialog_ins_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_ins_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 6:
-            dialog_shell_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_shell_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 7:
-            dialog_quick_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_quick_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 8:
-            dialog_pyram_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_pyram_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 9:
             if (arr != NULL) {
                 free(arr->arr);
                 free(arr);
             }
-            arr = dialog_gen_arr_reps();
+            arr = dialog_gen_arr_reps(1, NULL);
             break;
         case 10:
-            dialog_simple_pocket_sort(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_print_arr(arr_cpy);
+            dialog_simple_pocket_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 11:
-            dialog_pocket_sort_repetition(arr);
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_print_arr(arr_cpy);
+            dialog_simple_pocket_sort_wo_extra(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         case 12:
-            dialog_radix_sort(arr);
+            arr_reps = dialog_gen_arr_reps(1, NULL);
+            arr_cpy = dialog_gen_arr_reps(-1, arr_reps);
+            dialog_print_arr(arr_cpy);
+            dialog_pocket_sort_repetition(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
+            break;
+        case 13:
+            arr_cpy = dialog_gen_arr(-1, arr);
+            dialog_print_arr(arr_cpy);
+            dialog_radix_sort(arr_cpy);
+            dialog_print_arr(arr_cpy);
+            free(arr_cpy);
             break;
         default:
             printf("Неправильный ввод!\n");

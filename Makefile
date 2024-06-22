@@ -31,7 +31,9 @@ lab_15:
 lab_16:
 	gcc -o 16 src/examples/saod_lab_16/main.c
 lab_17:
-	gcc -o 17 src/examples/saod_lab_17/main.c
+	gcc -o 17 src/examples/saod_lab_17/main.c -lm
+lab_18:
+	gcc -o 18 src/examples/saod_lab_18/*.c
 
 all:
 	gcc -o 6 src/examples/saod_lab_6/main.c
@@ -45,7 +47,8 @@ all:
 # gcc -o 14 src/examples/saod_lab_14/main.c
 	gcc -o 15 src/examples/saod_lab_15/main.c
 	gcc -o 16 src/examples/saod_lab_16/main.c
-	gcc -lmath -o 17 src/examples/saod_lab_17/main.c
+	gcc -o 17 src/examples/saod_lab_17/main.c -lm
+	gcc -o 18 src/examples/saod_lab_18/*.c
 
 
 install:
