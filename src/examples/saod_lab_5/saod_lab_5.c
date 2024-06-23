@@ -5,40 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void lab_5_dialog_mainloop()
-{
-    int len, res;
-    printf("\033[2J\033[H");
-    printf("Введите размер списка: ");
-    scanf("%d", &len);
-    struct sdlist* li = new_sdlist(len);
-    for (;;) {
-        printf("\033[2J\033[H");
-        sdlist_dialog_options();
-        printf("Выберите предпочитаемую вами опцию: ");
-        scanf("%d", &res);
-        switch (res) {
-        case 1:
-            sdlist_dialog_add_element(li);
-            break;
-        case 2:
-            sdlist_dialog_remove_element(li);
-            break;
-        case 3:
-            sdlist_dialog_search_for_element(li);
-            break;
-        case 4:
-            print_sdlist(li);
-            read_key();
-            break;
-        default:
-            puts("Выбрана неверная опция!");
-            read_key();
-            break;
-        }
-    }
-}
-
 void sdlist_dialog_options()
 {
     puts("Выберите опцию:");
@@ -46,6 +12,52 @@ void sdlist_dialog_options()
     puts("\t2. Удалить элемент из списка");
     puts("\t3. Найти элемент в списке");
     puts("\t4. Вывести текущее состояние списка");
+}
+
+void print_sdlist(struct sdlist* li)
+{
+    printf("\033[2J\033[H");
+    printf("Текущее состояние списка: ");
+    if (sdlist_is_empty(li)) {
+        puts("список пуcт!");
+        read_key();
+        return;
+    }
+    int current = li->items[0].next_cell;
+    while (current != -1) {
+        printf("%d ", li->items[current].data);
+        current = li->items[current].next_cell;
+    }
+    puts("");
+}
+
+void switch_dialog_insert(struct sdlist* li, int val)
+{
+    int target, opt;
+    print_sdlist(li);
+    printf("Какое число будем считать отправной точкой: ");
+    scanf("%d", &target);
+    target = sdlist_find(li, target);
+    if (target == -1) {
+        puts("Ошибка: запрашиваемый элемент не найден!");
+        return;
+    }
+    puts("Выбрать опцию: ");
+    puts("\t1. Добавить перед элементом");
+    puts("\t2. Добавить после элемента");
+    printf("Выберите опцию: ");
+    scanf("%d", &opt);
+    switch (opt) {
+    case 1:
+        sdlist_insert_before(li, val, target);
+        break;
+    case 2:
+        sdlist_insert_after(li, val, target);
+        break;
+    default:
+        puts("Выбрана неверная опция!");
+        break;
+    }
 }
 
 void sdlist_dialog_add_element(struct sdlist* li)
@@ -108,48 +120,36 @@ void sdlist_dialog_search_for_element(struct sdlist* li)
     }
 }
 
-void print_sdlist(struct sdlist* li)
+void lab_5_dialog_mainloop()
 {
+    int len, res;
     printf("\033[2J\033[H");
-    printf("Текущее состояние списка: ");
-    if (sdlist_is_empty(li)) {
-        puts("список пуcт!");
-        read_key();
-        return;
-    }
-    int current = li->items[0].next_cell;
-    while (current != -1) {
-        printf("%d ", li->items[current].data);
-        current = li->items[current].next_cell;
-    }
-    puts("");
-}
-
-void switch_dialog_insert(struct sdlist* li, int val)
-{
-    int target, opt;
-    print_sdlist(li);
-    printf("Какое число будем считать отправной точкой: ");
-    scanf("%d", &target);
-    target = sdlist_find(li, target);
-    if (target == -1) {
-        puts("Ошибка: запрашиваемый элемент не найден!");
-        return;
-    }
-    puts("Выбрать опцию: ");
-    puts("\t1. Добавить перед элементом");
-    puts("\t2. Добавить после элемента");
-    printf("Выберите опцию: ");
-    scanf("%d", &opt);
-    switch (opt) {
-    case 1:
-        sdlist_insert_before(li, val, target);
-        break;
-    case 2:
-        sdlist_insert_after(li, val, target);
-        break;
-    default:
-        puts("Выбрана неверная опция!");
-        break;
+    printf("Введите размер списка: ");
+    scanf("%d", &len);
+    struct sdlist* li = new_sdlist(len);
+    for (;;) {
+        printf("\033[2J\033[H");
+        sdlist_dialog_options();
+        printf("Выберите предпочитаемую вами опцию: ");
+        scanf("%d", &res);
+        switch (res) {
+        case 1:
+            sdlist_dialog_add_element(li);
+            break;
+        case 2:
+            sdlist_dialog_remove_element(li);
+            break;
+        case 3:
+            sdlist_dialog_search_for_element(li);
+            break;
+        case 4:
+            print_sdlist(li);
+            read_key();
+            break;
+        default:
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
     }
 }

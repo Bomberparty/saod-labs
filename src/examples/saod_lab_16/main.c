@@ -312,7 +312,7 @@ void lab_dialog_mainloop()
                 free(arr->arr);
                 free(arr);
             }
-            arr = dialog_gen_arr();
+            arr = dialog_gen_arr(1, NULL);
             break;
         case 2:
             dialog_print_arr(arr);

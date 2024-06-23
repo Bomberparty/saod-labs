@@ -7,58 +7,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-void lab_1_dialog_mainloop()
-{
-    struct stack* st = new_dstack();
-    struct stack* bin_st = new_dstack();
-    int ans;
-    char end;
-    printf("\033[2J\033[H");
-    for (;;) {
-        puts("Что нужно сделать со стеком: ");
-        puts("\t1. Проверка пустоты");
-        puts("\t2. Добавление элемента на вершину стека");
-        puts("\t3. Добавление n случайно сгенерированных значений");
-        puts("\t4. Удаление элемента с вершины стека");
-        puts("\t5. Вывод текущего состояния стека на экран");
-        puts("\t6. Вывод содержимого вспомогательного стека");
-        printf("Выберите предпочитаемую вами опцию: ");
-        scanf("%d", &ans);
-        switch (ans) {
-        case 1:
-            dstack_dialog_check_empty(st);
-            break;
-
-        case 2:
-            dstack_dialog_switch_add_el(st, bin_st);
-            break;
-
-        case 3:
-            dstack_dialog_generate_n_els(st, 10, 1000);
-            break;
-
-        case 4:
-            dstack_dialog_switch_del_el(st, bin_st);
-            break;
-        case 5:
-            print_dstack(st);
-            break;
-
-        case 6:
-            print_dstack(bin_st);
-
-            break;
-
-        default:
-            printf("\033[2J\033[H");
-            puts("Выбрана неверная опция!");
-            read_key();
-            break;
-        }
-        printf("\033[2J\033[H");
-    }
-}
-
 void dstack_dialog_check_empty(struct stack* st)
 {
     printf("\033[2J\033[H");
@@ -175,4 +123,56 @@ void print_dstack(struct stack* pt)
     }
     printf("\nКоличество элементов в стеке: %ld\n", len);
     read_key();
+}
+
+void lab_1_dialog_mainloop()
+{
+    struct stack* st = new_dstack();
+    struct stack* bin_st = new_dstack();
+    int ans;
+    char end;
+    printf("\033[2J\033[H");
+    for (;;) {
+        puts("Что нужно сделать со стеком: ");
+        puts("\t1. Проверка пустоты");
+        puts("\t2. Добавление элемента на вершину стека");
+        puts("\t3. Добавление n случайно сгенерированных значений");
+        puts("\t4. Удаление элемента с вершины стека");
+        puts("\t5. Вывод текущего состояния стека на экран");
+        puts("\t6. Вывод содержимого вспомогательного стека");
+        printf("Выберите предпочитаемую вами опцию: ");
+        scanf("%d", &ans);
+        switch (ans) {
+        case 1:
+            dstack_dialog_check_empty(st);
+            break;
+
+        case 2:
+            dstack_dialog_switch_add_el(st, bin_st);
+            break;
+
+        case 3:
+            dstack_dialog_generate_n_els(st, 10, 1000);
+            break;
+
+        case 4:
+            dstack_dialog_switch_del_el(st, bin_st);
+            break;
+        case 5:
+            print_dstack(st);
+            break;
+
+        case 6:
+            print_dstack(bin_st);
+
+            break;
+
+        default:
+            printf("\033[2J\033[H");
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
+        printf("\033[2J\033[H");
+    }
 }

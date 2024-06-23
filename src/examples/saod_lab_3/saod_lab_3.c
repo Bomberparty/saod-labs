@@ -8,44 +8,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-void lab_3_dialog_mainloop()
-{
-    struct dqueue* qu = new_dqueue();
-    int cur_time, n_rand, del_add;
-    char end_ch;
-    srand(time(NULL));
-    printf("\033[2J\033[H");
-    for (;;) {
-        cur_time = (int)time(NULL);
-        del_add = my_rand(0, 100) % 2;
-        switch (del_add) {
-        case 0:
-            n_rand = my_rand(1, MAX_ADD_ELEM);
-            dqueue_dialog_add_n_random_els(qu, n_rand);
-            break;
-        case 1:
-            n_rand = my_rand(1, MAX_DEL_ELEM);
-            dqueue_dialog_del_n_random_els(qu, n_rand);
-            break;
-        }
-        if (!(dqueue_is_empty(qu)))
-            dqueue_dialog_print_queue(qu);
-        puts("Если желаете остановить программу, введите q.");
-        puts("Для продолжения работы программы введите любую другую букву.");
-        scanf(" %c", &end_ch);
-        if (end_ch == 'q') {
-            return;
-        } else {
-            for (;;) {
-                if (cur_time + 5 > time(NULL))
-                    continue;
-                else
-                    break;
-            }
-        }
-    }
-}
-
 int my_rand(int min, int max)
 {
     return rand() % (max - min + 1) + min;
@@ -102,4 +64,42 @@ void dqueue_dialog_print_queue(struct dqueue* qu)
         cur_elem = next_elem;
     } while (next_elem != NULL);
     puts("");
+}
+
+void lab_3_dialog_mainloop()
+{
+    struct dqueue* qu = new_dqueue();
+    int cur_time, n_rand, del_add;
+    char end_ch;
+    srand(time(NULL));
+    printf("\033[2J\033[H");
+    for (;;) {
+        cur_time = (int)time(NULL);
+        del_add = my_rand(0, 100) % 2;
+        switch (del_add) {
+        case 0:
+            n_rand = my_rand(1, MAX_ADD_ELEM);
+            dqueue_dialog_add_n_random_els(qu, n_rand);
+            break;
+        case 1:
+            n_rand = my_rand(1, MAX_DEL_ELEM);
+            dqueue_dialog_del_n_random_els(qu, n_rand);
+            break;
+        }
+        if (!(dqueue_is_empty(qu)))
+            dqueue_dialog_print_queue(qu);
+        puts("Если желаете остановить программу, введите q.");
+        puts("Для продолжения работы программы введите любую другую букву.");
+        scanf(" %c", &end_ch);
+        if (end_ch == 'q') {
+            return;
+        } else {
+            for (;;) {
+                if (cur_time + 5 > time(NULL))
+                    continue;
+                else
+                    break;
+            }
+        }
+    }
 }

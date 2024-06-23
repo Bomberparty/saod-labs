@@ -5,48 +5,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-void lab_2_dialog_mainloop()
-{
-    printf("\033[2J\033[H");
-    int ans;
-    printf("Какой размер должен быть у очереди: ");
-    scanf("%d", &ans);
-    struct squeue* qu = new_squeue(ans);
-    for (;;) {
-        printf("\033[2J\033[H");
-        puts("Что нужно сделать с очередью:");
-        puts("\t1. Проверка пустоты");
-        puts("\t2. Проверка заполненности очереди");
-        puts("\t3. Добавление элемента в конец очереди");
-        puts("\t4. Удаление элемента из начала очереди");
-        puts("\t5. Вывод текущего состояния очереди");
-        printf("Выберите предпочитаемую вами опцию: ");
-        scanf("%d", &ans);
-        switch (ans) {
-        case 1:
-            squeue_dialog_check_empty(qu);
-            break;
-        case 2:
-            squeue_dialog_check_filled(qu);
-            break;
-        case 3:
-            squeue_dialog_add_element_to_the_end(qu);
-            break;
-        case 4:
-            squeue_dialog_delete_element_from_the_beginning(qu);
-            break;
-        case 5:
-            print_squeue(qu);
-            break;
-        default:
-            printf("\033[2J\033[H");
-            puts("Выбрана неверная опция!");
-            read_key();
-            break;
-        }
-    }
-}
-
 void squeue_dialog_check_empty(struct squeue* qu)
 {
     printf("\033[2J\033[H");
@@ -114,4 +72,46 @@ void print_squeue(struct squeue* qu)
     }
     printf("\nКоличество элементов в очереди: %d\n", qu->len);
     read_key();
+}
+
+void lab_2_dialog_mainloop()
+{
+    printf("\033[2J\033[H");
+    int ans;
+    printf("Какой размер должен быть у очереди: ");
+    scanf("%d", &ans);
+    struct squeue* qu = new_squeue(ans);
+    for (;;) {
+        printf("\033[2J\033[H");
+        puts("Что нужно сделать с очередью:");
+        puts("\t1. Проверка пустоты");
+        puts("\t2. Проверка заполненности очереди");
+        puts("\t3. Добавление элемента в конец очереди");
+        puts("\t4. Удаление элемента из начала очереди");
+        puts("\t5. Вывод текущего состояния очереди");
+        printf("Выберите предпочитаемую вами опцию: ");
+        scanf("%d", &ans);
+        switch (ans) {
+        case 1:
+            squeue_dialog_check_empty(qu);
+            break;
+        case 2:
+            squeue_dialog_check_filled(qu);
+            break;
+        case 3:
+            squeue_dialog_add_element_to_the_end(qu);
+            break;
+        case 4:
+            squeue_dialog_delete_element_from_the_beginning(qu);
+            break;
+        case 5:
+            print_squeue(qu);
+            break;
+        default:
+            printf("\033[2J\033[H");
+            puts("Выбрана неверная опция!");
+            read_key();
+            break;
+        }
+    }
 }
