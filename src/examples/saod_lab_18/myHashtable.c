@@ -32,6 +32,7 @@ _Bool myHashtable_find(myHashtable* self, u8* key)
 void myHashtable_set(myHashtable* self, u8* key)
 {
     self->items[myHashtable_hash(self, key)] = key;
+    self->count++;
 }
 
 void delete_myHashtable(myHashtable* self)
