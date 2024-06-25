@@ -1,4 +1,10 @@
 #include "myHashtable.h"
+#include <string.h>
+
+_Bool __is_occupied(myHashtable* self, u8* key)
+{
+    return self->items[myHashtable_hash(self, key)] != NULL;
+}
 
 myHashtable* new_myHashtable(u32 size)
 {
@@ -9,6 +15,16 @@ myHashtable* new_myHashtable(u32 size)
     self->size = size;
     self->count = 0;
     return self;
+}
+
+_Bool myHashtable_is_full(myHashtable* self)
+{
+    return (self->count == self->size);
+}
+
+_Bool myHashtable_is_empty(myHashtable* self)
+{
+    return (self->count == 0);
 }
 
 u64 myHashtable_hash(myHashtable* self, u8* key)
@@ -26,12 +42,15 @@ u64 myHashtable_hash(myHashtable* self, u8* key)
 
 _Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp)
 {
-    u32 idx = myHashtable_hash(self, key);
-    if (self->items[idx] != NULL) {
-        if (self->items[idx] != key) {
-            for (u32 i = idx + 1; i < 2 * idx; i++) {
+    u64 hash = myHashtable_hash(self, key);
+    if (self->items[hash] != NULL) {
+        if (strcmp(self->items[hash],key) == 0) {
+            (*cmp)++;
+            return 1;
+        } else {
+            for (i32 i = 1; i < self->size; i++) {
                 (*cmp)++;
-                if (self->items[i % self->size] == key)
+                if (strcmp(self->items[(hash + i)%self->size],key) == 0)
                     return 1;
             }
         }
@@ -39,24 +58,24 @@ _Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp)
     return 0;
 }
 
-_Bool __is_occupied(myHashtable* self, u8* key)
-{
-    return self->items[myHashtable_hash(self, key)] != NULL;
-}
-
 void myHashtable_set(myHashtable* self, u8* key, i32* cmp)
 {
-    (*cmp)++;
+    if (myHashtable_is_full(self))
+        return;
+    u64 hash = myHashtable_hash(self, key);
     if (__is_occupied(self, key)) {
-        u32 idx = myHashtable_hash(self, key);
-        for (u32 i = idx + 1; i < 2 * idx; i++) {
+        for (i32 i = 1; i < self->size; i++) {
             (*cmp)++;
-            if (self->items[i % self->size] == NULL) {
-                self->items[i % self->size] = key;
+            if (self->items[(hash + i) % self->size] == NULL) {
+                self->items[(hash + i) % self->size] = key;
+                self->count++;
                 return;
             }
         }
     }
+    (*cmp)++;
+    self->items[myHashtable_hash(self, key)] = key;
+    self->count++;
 }
 
 void delete_myHashtable(myHashtable* self)

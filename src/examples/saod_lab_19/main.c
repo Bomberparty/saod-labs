@@ -1,7 +1,6 @@
 #include "myHashtable.h"
 #include "readkey.h"
 #include <stdio.h>
-#include <string.h>
 
 void print_dialog_options()
 {
@@ -13,9 +12,18 @@ void print_dialog_options()
 void lab18_append_hashtable(myHashtable* self)
 {
     u8* buff = NULL;
+    i32 cmp = 0;
+    if (myHashtable_is_full(self)) {
+        printf("Таблица полностью заполнена!\n");
+        read_key();
+        return;
+    }
     printf("Введите значение нового ключа: ");
     scanf("%ms", &buff);
-    
+    myHashtable_set(self, buff, &cmp);
+    printf("Ключ %s успешно добавлен!\n", buff);
+    printf("Количество сравнений: %d\n", cmp);
+    read_key();
 }
 
 void lab18_print_hashtable(myHashtable* self)
@@ -37,9 +45,9 @@ void lab18_find_val(myHashtable* self)
     i32 cmp = 0;
     printf("Введите ключ, который вы хотите найти: ");
     scanf("%ms", &buff);
-    if (myHashtable_find(self, buff, &cmp) && strcmp(buff, self->items[myHashtable_hash(self, buff)]) == 0) {
-        printf("Ключ %s находится в таблице по индексу %d\n", buff, myHashtable_hash(self, buff));
-        printf("Количество сравнений для поиска: %d\n", cmp);
+    if (myHashtable_find(self, buff, &cmp)) {
+        printf("Ключ %s найден в таблице\n", buff);
+        printf("Количество сравнений для поиска: %d \n", cmp);
     } else {
         printf("Такого ключа нет в таблице!\n");
     }
@@ -49,17 +57,19 @@ void lab18_find_val(myHashtable* self)
 void lab18_dialog_mainloop()
 {
     myHashtable* ht = NULL;
+    u32* ht_size = (u32*)malloc(sizeof(u32));
+    printf("\033[2J\033[H");
+    while ((*ht_size) == 0) {
+        printf("Введите размер хэш-таблицы: ");
+        scanf("%d", ht_size);
+    }
+    ht = new_myHashtable((*ht_size));
+    printf("Таблица успешно создана!\n");
+    free(ht_size);
+    read_key();
     for (;;) {
         u32 opt_i = 0;
-        u32 ht_size = 0;
         printf("\033[2J\033[H");
-        while (ht_size == 0) {
-            printf("Введите размер хэш-таблицы: ");
-            scanf("%d", &ht_size);
-        }
-        ht = new_myHashtable(ht_size);
-        printf("Таблица успешно создана!\n");
-        printf("---\n");
         printf("Список доступных опций:\n");
         print_dialog_options();
         printf("Выберите предпочитаемую опцию: ");
