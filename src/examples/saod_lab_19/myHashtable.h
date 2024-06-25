@@ -14,9 +14,9 @@ myHashtable* new_myHashtable(u32 size);
 
 u64 myHashtable_hash(myHashtable* self, u8* key);
 
-_Bool myHashtable_find(myHashtable* self, u8* key);
+_Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp);
 
-void myHashtable_set(myHashtable* self, u8* key);
+void myHashtable_set(myHashtable* self, u8* key, i32* cmp);
 
 void delete_myHashtable(myHashtable* self);
 #endif
