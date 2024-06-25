@@ -16,50 +16,50 @@ typedef struct my_arr {
 typedef struct my_node {
     int data;
     struct my_node* next;
-} mynode_t;
+} myNode;
 
 typedef struct my_list {
-    mynode_t* first;
-    mynode_t* last;
-} my_list_t;
+    myNode* first;
+    myNode* last;
+} myList;
 
-mynode_t* new_node(int data, mynode_t* next)
+myNode* new_node(int data, myNode* next)
 {
-    mynode_t* ptr = (mynode_t*)malloc(sizeof(mynode_t));
+    myNode* ptr = (myNode*)malloc(sizeof(myNode));
     ptr->data = data;
     ptr->next = next;
     return ptr;
 }
 
-my_list_t* new_my_list()
+myList* new_my_list()
 {
-    my_list_t* ptr = (my_list_t*)malloc(sizeof(my_list_t));
+    myList* ptr = (myList*)malloc(sizeof(myList));
     ptr->first = NULL;
     ptr->last = NULL;
     return ptr;
 }
 
-_Bool my_list_is_empty(my_list_t* self)
+_Bool my_list_is_empty(myList* self)
 {
     return (self->first == NULL) && (self->last == NULL);
 }
 
-void my_list_append(my_list_t* self, mynode_t* data)
+void my_list_append(myList* self, myNode* data)
 {
     if (my_list_is_empty(self)) {
         self->first = data;
         self->last = data;
         return;
     }
-    mynode_t* p_last = self->last;
+    myNode* p_last = self->last;
     p_last->next = data;
     self->last = data;
 }
 
-mynode_t* my_list_pop_first(my_list_t* self)
+myNode* my_list_pop_first(myList* self)
 {
     if (!my_list_is_empty(self)) {
-        mynode_t* res = self->first;
+        myNode* res = self->first;
         if (self->first == self->last) {
             self->first = NULL;
             self->last = NULL;
@@ -255,7 +255,7 @@ void pocket_sort_repetition(my_arr_t* self, int* c, int* s)
 {
     int* arr = self->arr;
     int arr_size = self->arr_size;
-    my_list_t** pocket = (my_list_t**)malloc(sizeof(my_list_t*) * self->num_of_keys);
+    myList** pocket = (myList**)malloc(sizeof(myList*) * self->num_of_keys);
     for (int i = 0; i < self->num_of_keys; i++)
         pocket[i] = new_my_list();
     for (int i = 0; i < arr_size; i++) {
@@ -267,7 +267,7 @@ void pocket_sort_repetition(my_arr_t* self, int* c, int* s)
     for (int i = 0; i < arr_size; i++) {
         if (my_list_is_empty(pocket[pock_num]))
             pock_num++;
-        mynode_t* rem = my_list_pop_first(pocket[pock_num]);
+        myNode* rem = my_list_pop_first(pocket[pock_num]);
         new_arr[i] = rem->data;
         (*s)++;
         free(rem);
@@ -284,12 +284,12 @@ void radix_sort_base_10(my_arr_t* self, int* c, int* s)
     for (int i = 0; i <= iter_size; i++) {
         int* arr = self->arr;
         int* new_arr = (int*)malloc(sizeof(int) * arr_size);
-        my_list_t** pocket = (my_list_t**)malloc(sizeof(my_list_t*) * 10);
+        myList** pocket = (myList**)malloc(sizeof(myList*) * 10);
         for (int j = 0; j < 10; j++)
             pocket[j] = new_my_list();
         for (int j = 0; j < arr_size; j++) {
             int po_index = ((int)log10(arr[j]) < i) ? 0 : (int)(fmod(arr[j] / pow(10, i), 10));
-            my_list_t* lpo = pocket[po_index];
+            myList* lpo = pocket[po_index];
             my_list_append(lpo, new_node(arr[j], NULL));
             (*s)++;
         }
@@ -297,7 +297,7 @@ void radix_sort_base_10(my_arr_t* self, int* c, int* s)
         for (int i = 0; i < arr_size; i++) {
             if (my_list_is_empty(pocket[pock_num]))
                 pock_num++;
-            mynode_t* rem = my_list_pop_first(pocket[pock_num]);
+            myNode* rem = my_list_pop_first(pocket[pock_num]);
             new_arr[i] = rem->data;
             (*s)++;
             free(rem);

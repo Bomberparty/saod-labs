@@ -9,7 +9,7 @@ void print_dialog_options()
     puts("\t3. Найти значение по ключу");
 }
 
-void lab18_append_hashtable(myHashtable* self)
+void lab18_append_key(myHashtable* self)
 {
     u8* buff = NULL;
     i32 cmp = 0;
@@ -77,7 +77,7 @@ void lab18_dialog_mainloop()
         switch (opt_i) {
         case 1:
             printf("\033[2J\033[H");
-            lab18_append_hashtable(ht);
+            lab18_append_key(ht);
             break;
         case 2:
             printf("\033[2J\033[H");

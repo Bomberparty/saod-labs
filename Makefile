@@ -1,4 +1,4 @@
-all: lab_1 lab_2 lab_3 lab_4 lab_5 lab_6 lab_7 lab_8 lab_9 lab_10 lab_11 lab_12 lab_15 lab_16 lab_17 lab_18 lab_19
+all: lab_1 lab_2 lab_3 lab_4 lab_5 lab_6 lab_7 lab_8 lab_9 lab_10 lab_11 lab_12 lab_15 lab_16 lab_17 lab_18 lab_19 lab_20
 	$(lab_1)
 	$(lab_2)
 	$(lab_3)
@@ -18,6 +18,7 @@ all: lab_1 lab_2 lab_3 lab_4 lab_5 lab_6 lab_7 lab_8 lab_9 lab_10 lab_11 lab_12 
 	$(lab_17)
 	$(lab_18)
 	$(lab_19)
+	$(lab_20)
 
 lab_1: $(wildcard src/examples/saod_lab_1/*.c)
 	gcc -o 1 $(wildcard src/examples/saod_lab_1/*.c)
@@ -57,6 +58,8 @@ lab_18: $(wildcard src/examples/saod_lab_18/*.c)
 	gcc -o 18 $(wildcard src/examples/saod_lab_18/*.c)
 lab_19: $(wildcard src/examples/saod_lab_19/*.c)
 	gcc -o 19 $(wildcard src/examples/saod_lab_19/*.c)
+lab_20: $(wildcard src/examples/saod_lab_20/*.c)
+	gcc -o 20 $(wildcard src/examples/saod_lab_20/*.c)
 
 install:
 	sudo cp 6 /usr/bin/
