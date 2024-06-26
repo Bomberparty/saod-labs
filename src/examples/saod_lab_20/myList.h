@@ -3,6 +3,8 @@
 
 #include "typedefs.h"
 
+#define c_counter$(x) if (x != NULL) (*x)++
+
 typedef struct my_node {
     u8* data;
     struct my_node* next;
@@ -23,8 +25,10 @@ void myList_append(myList* self, myNode* data);
 
 myNode* myList_find(myList* self, u8* query, i32* cmp);
 
-void myList_remove(myList* self, myNode * data);
+_Bool myList_remove(myList* self, myNode * data);
 
 myNode* myList_pop_first(myList* self);
+
+void delete_myList(myList* self);
 
 #endif

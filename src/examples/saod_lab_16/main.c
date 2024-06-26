@@ -121,7 +121,7 @@ void quick_sort(my_arr_t* self, int left, int right, int* c, int* s)
         quick_sort(self, i, right, c, s);
 }
 
-void sito_sort(my_arr_t* self, int al, int ar, int* c, int* s)
+void sito(my_arr_t* self, int al, int ar, int* c, int* s)
 {
     int* arr = self->arr;
     int i = al;
@@ -153,7 +153,7 @@ void heap_sort(my_arr_t* self, int* c, int* s)
     int right = arr_size - 1;
     while (left > 0) {
         left--;
-        sito_sort(self, left, right, c, s);
+        sito(self, left, right, c, s);
     }
     while (right > 0) {
         int temp = arr[0];
@@ -161,7 +161,7 @@ void heap_sort(my_arr_t* self, int* c, int* s)
         (*s)++;
         arr[right] = temp;
         right--;
-        sito_sort(self, left, right, c, s);
+        sito(self, left, right, c, s);
     }
 }
 

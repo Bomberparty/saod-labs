@@ -5,8 +5,13 @@
 #include "myList.h"
 #include <stdlib.h>
 
+typedef struct ht_cell_tag {
+    u8* data;
+    myList* conflicts;
+} htCell;
+
 typedef struct my_hashtable_struct {
-    myList** items;
+    htCell* items;
     u32 size;
     u32 count;
 } myHashtable;
@@ -19,9 +24,9 @@ u64 myHashtable_hash(myHashtable* self, u8* key);
 
 _Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp);
 
-void myHashtable_set(myHashtable* self, u8* key, i32* cmp);
+_Bool myHashtable_set(myHashtable* self, u8* key, i32* cmp);
 
-void myHashtable_remove(myHashtable* self, u8* key);
+_Bool myHashtable_remove(myHashtable* self, u8* key);
 
 void delete_myHashtable(myHashtable* self);
 #endif

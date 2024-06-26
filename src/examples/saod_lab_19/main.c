@@ -20,6 +20,12 @@ void lab18_append_key(myHashtable* self)
     }
     printf("Введите значение нового ключа: ");
     scanf("%ms", &buff);
+    i32 cmp_key = myHashtable_cmp_key(self, buff, NULL);
+    if (cmp_key >= 0) {
+        printf("Произошёл конфликт с ключом на индексе %d!\n", cmp_key);
+        read_key();
+        return;
+    }
     myHashtable_set(self, buff, &cmp);
     printf("Ключ %s успешно добавлен!\n", buff);
     printf("Количество сравнений: %d\n", cmp);

@@ -17,8 +17,12 @@ void lab18_append_key(myHashtable* self)
     i32 cmp = 0;
     printf("Введите значение нового ключа: ");
     scanf("%ms", &buff);
-    myHashtable_set(self, buff, &cmp);
-    printf("Ключ %s успешно добавлен!\n", buff);
+    _Bool op_res = myHashtable_set(self, buff, &cmp);
+    if (op_res) {
+        printf("Ключ %s успешно добавлен!\n", buff);
+    } else {
+        printf("Ошибка добавления: добавление уже существующего ключа!\n");
+    }
     printf("Количество сравнений: %d\n", cmp);
     read_key();
 }
@@ -39,14 +43,11 @@ void lab18_delete_key(myHashtable* self)
     printf("Введите ключ удаляемой вершины: ");
     scanf("%ms", &buff);
     u64 hash = myHashtable_hash(self, buff);
-    i32 cmp = 0;
-    if (!myHashtable_find(self, buff, &cmp)) {
-        printf("Ключ не надйен!\n");
-        read_key();
-        return;
-    }
-    myHashtable_remove(self, buff);
-    printf("Ключ %s успешно удалён!\n", buff);
+    _Bool op_res = myHashtable_remove(self, buff);
+    if (op_res)
+        printf("Ключ %s успешно удалён!\n", buff);
+    else
+        printf("Ошибка: не найден ключ для удаления!\n");
     read_key();
 }
 
@@ -60,13 +61,17 @@ void lab18_print_hashtable(myHashtable* self)
     printf("Текущее состояние таблицы элементов:\n");
     for (i32 i = 0; i < self->size; i++) {
         printf("\t%d: ", i);
-        if (self->items[i] == NULL) {
+        if (self->items[i].data == NULL) {
             printf("(null)\n");
         } else {
-            myNode* current = self->items[i]->first;
-            while (current != NULL) {
-                printf("%s ", current->data);
-                current = current->next;
+            printf("%s ", self->items[i].data);
+            if (self->items[i].conflicts != NULL && !myList_is_empty(self->items[i].conflicts)) {
+                printf("конфликты: ");
+                myNode* current = self->items[i].conflicts->first;
+                while (current != NULL) {
+                    printf("%s ", current->data);
+                    current = current->next;
+                }
             }
             printf("\n");
         }

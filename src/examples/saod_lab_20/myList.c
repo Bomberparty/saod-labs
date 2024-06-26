@@ -39,7 +39,7 @@ myNode* myList_find(myList* self, u8* query, i32* cmp)
 {
     myNode* current = self->first;
     while (current != NULL) {
-        (*cmp)++;
+        c_counter$(cmp);
         if (strcmp(current->data, query) == 0)
             return current;
         current = current->next;
@@ -47,14 +47,23 @@ myNode* myList_find(myList* self, u8* query, i32* cmp)
     return NULL;
 }
 
-void myList_remove(myList* self, myNode* data)
+/**
+ * @brief Returns `True` if deleted something, otherwise `False`
+ * 
+ * @param self 
+ * @param data 
+ * @return _Bool 
+ */
+_Bool myList_remove(myList* self, myNode* data)
 {
+    if (data == NULL)
+        return 0;
     myNode* current = self->first;
     while (current != NULL && current->next != data)
         current = current->next;
     current->next = data->next;
     free(data);
-    data = NULL;
+    return 1;
 }
 
 myNode* myList_pop_first(myList* self)
@@ -69,4 +78,18 @@ myNode* myList_pop_first(myList* self)
         self->first = res->next;
     }
     return res;
+}
+
+void delete_myList(myList* self) {
+    if (self == NULL)
+        return;
+    myNode* current = self->first;
+    while (current != NULL) {
+        free(current->data);
+        myNode* cprev = current;
+        current = current->next;
+        free(cprev);
+    }
+    free(self);
+    self = NULL;
 }
