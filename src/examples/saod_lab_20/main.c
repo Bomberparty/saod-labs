@@ -64,9 +64,9 @@ void lab18_print_hashtable(myHashtable* self)
         if (self->items[i].data == NULL) {
             printf("(null)\n");
         } else {
-            printf("%s ", self->items[i].data);
+            printf("ячейка: %s ", self->items[i].data);
             if (self->items[i].conflicts != NULL && !myList_is_empty(self->items[i].conflicts)) {
-                printf("конфликты: ");
+                printf("список: ");
                 myNode* current = self->items[i].conflicts->first;
                 while (current != NULL) {
                     printf("%s ", current->data);

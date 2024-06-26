@@ -45,8 +45,8 @@ _Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp)
         c_counter$(cmp);
         return 0;
     }
+    c_counter$(cmp);
     if (strcmp(self->items[hash].data, key) == 0) {
-        c_counter$(cmp);
         return 1;
     }
     if (self->items[hash].conflicts != NULL) {

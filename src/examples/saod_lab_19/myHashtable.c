@@ -39,8 +39,8 @@ _Bool myHashtable_find(myHashtable* self, u8* key, i32* cmp)
 {
     u64 hash = myHashtable_hash(self, key);
     if (self->items[hash] != NULL) {
+        c_counter$(cmp);
         if (strcmp(self->items[hash], key) == 0) {
-            c_counter$(cmp);
             return 1;
         } else {
             for (i32 i = 1; i < self->size; i++) {
